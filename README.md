@@ -1,4 +1,4 @@
-# 伪恋（Nisekoi）· 小米手环 Vela 移植
+# 爱上了你的冒牌货 · 小米手环 Vela 移植
 
 把 TyranoScript 游戏《キミのニセモノに恋をする》的**剧情**移植到小米手环，
 界面完全沿用 [donare-miband](https://github.com/18shixianbei/donare-miband) 的框架。
@@ -9,7 +9,7 @@
 dist/com.18sxb.nisekoi.debug.1.1.1.rpk
 ```
 
-包名 `com.18sxb.nisekoi`，桌面名「伪恋」，版本 1.1.1。
+包名 `com.18sxb.nisekoi`，桌面名「爱上了你的冒牌货」，版本 1.1.1。
 
 > 各版本改动见 [CHANGELOG.md](CHANGELOG.md)。
 

@@ -119,4 +119,4 @@
 - 5 个结局、6 处选项点的完整分支
 - 背景图按伪横屏规则顺时针旋转 90°，适配 336×480 竖屏侧握阅读
 - 界面沿用 [donare-miband](https://github.com/18shixianbei/donare-miband) 框架
-- 包名 `com.18sxb.nisekoi`，桌面名「伪恋」
+- 包名 `com.18sxb.nisekoi`，桌面名「爱上了你的冒牌货」

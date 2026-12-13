@@ -1,7 +1,7 @@
 {
   "name": "com.18sxb.nisekoi",
   "version": "1.0.0",
-  "description": "Nisekoi 手环移植（TyranoScript 剧情移植）",
+  "description": "爱上了你的冒牌货 手环移植（TyranoScript 剧情移植）",
   "engines": {
     "node": ">=8.10"
   },
