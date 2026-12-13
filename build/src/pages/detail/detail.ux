@@ -1,0 +1,1725 @@
+<!--
+  ============================================================
+  游玩界面（剧情渲染核心） pages/detail/detail.ux
+  ============================================================
+  【整体分层】（自下而上，DOM 越靠后层级越高）
+    1. .image-layer    全屏背景/立绘层：不旋转、不裁剪，竖屏铺满 336x480；
+                       点击空白处推进对话。
+    2. .text-panel-bg  左侧 160px 宽半透明珊瑚粉面板：不旋转（它本身就是
+                       竖条，旋转后视觉上无需变），点击也可推进对话。
+    3. .text-rotated   旋转文字层：480x160 的横条以左上角为原点 rotate(90deg)，
+                       旋转后正好变成 160x480 覆盖在左侧面板上。
+                       内部的角色名/对话滚动区/退出按钮都是"横屏排版"，
+                       用户侧握时阅读方向为正。
+
+  【旋转坐标速查】（对 .text-rotated 内部元素）
+    旋转前坐标 (left, top) → 旋转后屏幕上：
+      left 越大 → 竖屏里越靠下（横屏视角越靠右）
+      top  越大 → 竖屏里越靠右（横屏视角越靠上）
+    例：退出按钮 left:392 位于旋转容器右端 → 竖屏底部 → 横屏视角右端。
+
+  【事件设计】
+    - 图片层与文字面板都绑 @click="nextDialogue"，点击对话框区域即可
+      推进对话（不再只能点右半屏）；
+    - 退出按钮在旋转层内部且 DOM 靠后，点击优先触发 openMenu，
+      不会穿透成 nextDialogue；
+    - 根容器 @swipe：右滑=逐级关闭覆盖层/返回主页，左滑=打开菜单。
+  ============================================================
+-->
+<template>
+  <div class="page" @swipe="onSwipe">
+    <!--
+      图片层：全屏 336x480
+      - 第一张 image 是场景背景（background 字段）；
+      - 第二张 image 是可选的前景图/CG（场景自带 Img/ImgTop/ImgLeft 时叠加）；
+      - 整层 @click="nextDialogue"：点击画面任意处推进对话。
+    -->
+    <div class="image-layer" @click="nextDialogue" if="{{!immerse}}">
+      <image src="/common/{{Img}}" class="full-img"></image>
+      <image src="/common/{{gameData.scenes[currentScene].Img}}" class="sprite-img" if="{{gameData.scenes[currentScene].Img !== undefined}}"></image>
+    </div>
+
+    <!--
+      文字面板背景：左侧 160px 宽竖条，50% 半透明珊瑚粉 + 右侧分割线。
+      仅在普通对话场景显示（选项场景和章节过渡 bg.png 时隐藏）。
+      自身绑定 @click，保证点击面板区域同样推进对话。
+    -->
+    <!-- 沉浸式阅读：纯黑底 -->
+    <div class="immerse-bg" if="{{immerse}}"></div>
+    <div class="text-panel-bg" if="{{!inChoice}}" @click="nextDialogue"></div>
+
+    <!--
+      旋转文字层：宽 480 高 160 的横条，绕左上角 (0,0) 旋转 90 度，
+      配合 left:160px 恰好覆盖左侧文字面板。
+      内部三件套：角色名胶囊 / 对话滚动区 / 退出按钮。
+    -->
+    <div class="text-rotated" if="{{!inChoice}}">
+      <!-- 角色名胶囊：left:8 位于容器左端（竖屏顶部、横屏视角左端） -->
+      <text class="char-name-h">{{character}}</text>
+      <!--
+        对话文字滚动区：
+        - scroll-y="true" 允许上下滑动，长文本超出 144px 高度即被裁切，
+          用户可滑动查看剩余部分（不限行数）；
+        - 同时绑定 @click="nextDialogue"，点一下文本区也能推进对话；
+        - 高度 144px ≈ 22px 字号下显示 5~6 行。
+      -->
+      <scroll scroll-y="true" class="dialogue-scroll-h" @click="nextDialogue">
+        <text class="dialogue-text-h" style="font-size: {{settings.textSize}}px;">{{showText}}</text>
+      </scroll>
+      <!--
+        退出按钮：left:392 位于容器右端（竖屏底部、横屏视角右端）。
+        打开快捷菜单；菜单/存档/结局页打开时隐藏，避免层叠冲突。
+      -->
+      <text class="exit-btn-h" if="{{!menu && recovery === 0 && END === ''}}" @click="openMenu">菜单</text>
+      <!--
+        自动播放按钮（v1.1.1）
+        - 只在实验室开启「自动播放」后出现（labAuto）；
+        - 点击切换 开/关，开启时按钮变亮并显示「自动·开」；
+        - 位置在「菜单」正上方（横屏视角上方），间距 8px，不与菜单重叠。
+      -->
+      <text class="auto-btn-h {{autoPlay ? 'auto-btn-on' : ''}}"
+            if="{{labAuto && !menu && recovery === 0 && END === '' && !inChoice}}"
+            @click="toggleAutoPlay">{{autoPlay ? '自动·开' : '自动·关'}}</text>
+    </div>
+
+    <!--
+      选项页：剧情出现 choices 时显示两个选项按钮。
+      按钮位置固定在竖屏中部（top 180/260），水平居中。
+    -->
+    <div class="choice-overlay" if="{{inChoice && !menu}}">
+      <!-- 选项层同样旋转 90°，侧握时为正 -->
+      <div class="choice-rotated">
+        <scroll scroll-y="true" class="choice-inner">
+          <text class="choice-btn" for="{{gameData.scenes[currentScene].choices}}" @click="selectChoice($idx)">{{$item.text}}</text>
+        </scroll>
+      </div>
+    </div>
+
+    <!--
+      快捷菜单页（点"退出"或左滑打开）：
+      保存 / 加载 / 跳过场景 / 跳过章节 / 返回主页。
+      "返回"按钮 z-index:100 且 DOM 靠后，保证可点。
+    -->
+    <div class="overlay" if="{{menu}}">
+      <div class="menu-rotated">
+        <!-- 顶部：保存 / 加载 -->
+        <div class="menu-row">
+          <text class="menu-btn-sm" style="background-color: {{saveMode === 1 ? '#262A2F' : '#5A6470'}};" @click="setSaveMode(1)">保存</text>
+          <text class="menu-btn-sm" style="background-color: {{saveMode === 2 ? '#262A2F' : '#5A6470'}};" @click="setSaveMode(2)">加载</text>
+        </div>
+
+        <!-- 中部：存档槽（纯文字，纵向列表） -->
+        <div class="save-area">
+          <div class="save-row">
+            <div class="save-item" for="{{row1}}" @longpress="onDeleteSlot($item.pos)" @click="onSaveSlot($item.pos, $evt)">
+              <text class="save-name">{{$item.label}}</text>
+              <text class="save-sub" if="{{$item.sub}}">{{$item.sub}}</text>
+            </div>
+          </div>
+          <div class="save-row">
+            <div class="save-item" for="{{row2}}" @longpress="onDeleteSlot($item.pos)" @click="onSaveSlot($item.pos, $evt)">
+              <text class="save-name">{{$item.label}}</text>
+              <text class="save-sub" if="{{$item.sub}}">{{$item.sub}}</text>
+            </div>
+          </div>
+        </div>
+
+        <!-- 翻页 -->
+        <div class="menu-row" if="{{pageCount > 1}}">
+          <text class="menu-btn-sm" @click="prevPage()">上一页</text>
+          <text class="menu-btn-sm" @click="nextPage()">下一页</text>
+        </div>
+
+        <!-- 底部：恢复游戏 / 返回菜单 -->
+        <div class="menu-row">
+          <text class="menu-btn-sm" @click="resumeGame()">恢复游戏</text>
+          <text class="menu-btn-sm" @click="backToTitle()">返回菜单</text>
+        </div>
+      </div>
+    </div>
+    <!--
+      存档页（recovery===1）：
+      点击存档=覆盖写入，长按=删除，底部"新建存档"追加新档位。
+    -->
+    <div class="overlay" if="{{recovery===1}}" @swipe="onSwipe">
+      <scroll scroll-y="true" class="overlay-scroll">
+        <text class="overlay-label">长按删除，点击覆盖</text>
+        <text class="overlay-btn" for="{{recoveryData}}" @click="saveRecoveryData($idx)" @longpress="deleteRecoveryData($idx)">存档{{$idx+1}}</text>
+        <text class="overlay-btn" @click="saveRecoveryData('new')">新建存档</text>
+      </scroll>
+      <text class="back-btn" @click="back('c')">返回</text>
+    </div>
+
+    <!-- 读档页（recovery===2）：点击存档读取进度 -->
+    <div class="overlay" if="{{recovery===2}}" @swipe="onSwipe">
+      <scroll scroll-y="true" class="overlay-scroll">
+        <text class="overlay-label">点击读取存档</text>
+        <text class="overlay-btn" for="{{recoveryData}}" @click="loadRecoveryData($idx)" @longpress="consoleData($idx)">存档{{$idx+1}}</text>
+      </scroll>
+      <text class="back-btn" @click="back('c')">返回</text>
+    </div>
+
+    <!-- 首次使用教程（横屏） -->
+    <div class="overlay tut-overlay" if="{{tutorial}}">
+      <div class="tut-rotated">
+        <text class="tut-title">操作说明</text>
+        <text class="tut-line">· 点击屏幕任意处推进对话</text>
+        <text class="tut-line">· 从右往左滑 → 打开侧边菜单</text>
+        <text class="tut-line">· 侧边菜单：跳过场景 / 跳过章节 / LOG 已读回顾</text>
+        <text class="tut-line">· 点「菜单」按钮 → 存档、读档、返回主菜单</text>
+        <text class="tut-line">· 菜单里点槽位=保存或加载，长按槽位=删除存档</text>
+        <text class="tut-line">· 设置里可开启「沉浸式阅读」隐藏立绘背景</text>
+        <text class="tut-btn" @click="closeTutorial()">知道了</text>
+      </div>
+    </div>
+
+    <!-- 侧滑小菜单：横屏一半宽（240）、高 336 -->
+    <div class="side-menu" if="{{sideMenu && !menu && recovery === 0 && END === ''}}">
+      <div class="side-panel"></div>
+      <div class="side-rotated">
+        <text class="side-btn" @click="doSkipScene()">跳过场景</text>
+        <text class="side-btn" @click="doSkipChapter()">跳过章节</text>
+        <text class="side-btn" @click="openLog()">LOG</text>
+        <text class="side-close" @click="closeSideMenu()">关闭</text>
+      </div>
+    </div>
+
+    <!-- LOG：已读文本 -->
+    <div class="overlay log-overlay" if="{{logPage}}">
+      <div class="log-rotated">
+        <scroll scroll-y="true" class="log-scroll">
+          <text class="log-line" for="{{logList}}">{{$item}}</text>
+        </scroll>
+        <text class="side-close" @click="closeLog()">关闭</text>
+      </div>
+    </div>
+
+    <!-- 结局页：剧本最后一段带 END 字段时触发 -->
+    <div class="overlay-light" if="{{END != ''}}">
+      <text class="ending-text">达成结局</text>
+      <text class="ending-title">{{END}}</text>
+      <text class="overlay-btn" @click="back('e')">返回主页</text>
+    </div>
+
+    <!--
+      感谢游玩页（兜底）：
+      章节下标超出 chapterList、或章节文件读取失败（如玩家自制剧情没有
+      结局文件）时显示，避免卡在 bg.png 无法退出。
+    -->
+    <div class="overlay-light" if="{{gameOver}}">
+      <text class="ending-text">感谢游玩</text>
+      <text class="ending-title">-Fin-</text>
+      <text class="overlay-btn" @click="back('e')">返回主页</text>
+    </div>
+  </div>
+</template>
+
+<script>
+/*
+  ============================================================
+  脚本部分 —— 剧情引擎
+  【Vela 兼容性约定】
+  - 定时器回调统一 var self = this + function（不用箭头函数）；
+  - 逐字动画用 animating 标志位启停，不用 clearTimeout；
+  - 所有运行期状态在 private 中显式声明。
+  【剧本文件格式】（/common/bXXX.txt，JSON 数组，每元素为一个场景）
+    {
+      "background": "bg001.png",          // 背景图（必填）
+      "Img": "xxx.png", "ImgTop": 0, "ImgLeft": 0,  // 可选前景图及位置
+      "dialogues": [                       // 对话数组
+        {"character": "亚托莉", "text": "……"},
+        {"character": "夏生", "text": "……", "toScenes": 2},   // 跳2个场景
+        {"character": "", "text": "……", "END": "Happy Ending"}, // 结局
+        {"character": "", "text": "……", "branch":              // 分支判定
+          {"choices": [0,1], "toChapter": 30}}
+      ],
+      "choices": [                         // 选项场景（与 dialogues 互斥）
+        {"text": "选项A", "nextScene": 1},
+        {"text": "选项B", "nextScene": 2}
+      ]
+    }
+  ============================================================
+*/
+import router from '@system.router'
+import storage from '@system.storage';
+import prompt from '@system.prompt';
+import file from '@system.file';
+
+export default {
+  // protected：允许 router 传入的 params 覆盖（private 不允许，见官方 page-switch 文档）
+  protected: {
+    load: null,
+    startChapter: -1,      // 开发者选项跳章：1 起算，-1 表示正常进入
+  },
+  private: {
+    gameData: {            // 当前章节的全部场景数据（读自 bXXX.txt）
+      scenes: []
+    },
+    index: 0,              // 逐字动画已打出的字符下标
+    canContinue: true,     // 动画播完才允许推进下一句（防止连点跳过动画）
+    currentScene: 0,       // 当前场景下标
+    currentDialogue: 0,    // 当前场景内的对话下标
+    Img: 'bg.png',         // 当前背景图文件名（bg.png 为章节过渡黑图）
+    showText: '',          // 对话框当前显示的文字（逐字累加）
+    character: '',         // 当前说话角色名
+    settings: {            // 用户设置（从 storage 读取）
+      textSpeed: 40,
+      textSize: 22
+    },
+    chapter: 0,            // 当前章节（chapterList 下标，或 'BE'/'TE' 特值）
+    menu: false,           // 快捷菜单是否打开
+    saveMode: 0,           // 0=未选择 1=保存模式 2=加载模式
+    tutorial: false,       // 开屏教程
+    sideMenu: false,       // 侧滑小菜单
+    logPage: false,        // LOG 页
+    logList: [],           // 已读文本
+    saveList: [],
+    _justDeleted: false,
+    row1: [],              // 第1行（2个）
+    row2: [],              // 第2行（2个）
+    index2: [2, 3],        // 第2行对应的全局页内索引
+    pageList: [],          // 当前页的 4 个槽位
+    page: 0,               // 当前页（0 基）
+    pageCount: 1,          // 总页数
+    _lastSlot: -1, _lastTime: 0,          // 菜单里显示的存档槽（含空槽）
+    recovery: 0,           // 0=正常游玩 1=存档页 2=读档页
+    choice: [],            // 玩家已做的选项序列（用于 branch 分支判定）
+    inChoice: false,       // 当前是否停在选项场景（显式状态，模板据此切换选项层/文字层）
+    choiceLock: false,     // 选项防连点锁：一次选择只处理一次
+    recoveryData: [],      // 全部存档
+    END: '',               // 达成的结局名（非空即显示结局页）
+    // 章节文件名清单：下标即章节号；b501=HE，b601=BE(32)，b701=TE(33)
+    chapterList:['b001','b002','b003','b004','b005','b010','b011','end1','end2','end3','end4'],
+    currentText: '',       // 当前对话完整文本（熄屏恢复动画用）
+    animating: false,      // 逐字动画进行中标志
+    gameOver: false,       // 剧情兜底结束标志（显示"感谢游玩"页）
+    timerId: 0,            // setTimeout 句柄占位
+    immerse: false,        // 沉浸式阅读：隐藏立绘与背景
+    leaving: false,        // 结局跳转防重入
+
+    /*
+      ===== 自动播放（v1.1.1）=====
+      labAuto    : 实验室里是否开启了「自动播放」开关，决定按钮显不显示；
+      autoPlay   : 当前这一次自动播放是否处于开启状态（玩家点按钮切换）；
+      autoTimer  : 等待 600ms 后推进的定时器句柄，用于取消；
+      autoWait   : 是否正在等待自动推进（防止重复排队）。
+    */
+    labAuto: false,
+    autoPlay: false,
+    autoTimer: 0,
+    autoWait: false,
+  },
+
+  /*
+    onInit：先读存档列表，再决定入口走向：
+    - 主界面带 load 参数进来：'TE' 走 TRUE END 章节，数字走读档；
+    - 否则从 chapter 0（b999 序章）开始新游戏。
+    然后读取用户设置（速度/字号）。
+  */
+  onInit(){
+    storage.get({
+      key: 'recoveryData',
+      success: (data) => {
+        if(data){
+          this.recoveryData = JSON.parse(data);
+        }
+        if(this.startChapter !== undefined && Number(this.startChapter) > 0){
+          this.chapter = Number(this.startChapter) - 1;
+          this.loadData(this.chapter);
+        }else if(this.load){
+          if(this.load === 'TE'){
+            this.loadData("TE");
+          }
+          else{this.loadRecoveryData(this.load)}
+        }else{
+          this.loadData(this.chapter);
+        }
+      },
+      fail:()=>{},
+    });
+    storage.get({
+      key: 'tutorialDone',
+      success: (data) => {
+        if (!data) this.tutorial = true;
+      },
+      fail: () => { this.tutorial = true; },
+    });
+    storage.get({
+      key: 'lab',
+      success: (data) => {
+        if(data){
+          var lab = JSON.parse(data);
+          this.immerse = !!lab.immerse;
+          this.labAuto = !!lab.auto;
+        }
+      },
+      fail:()=>{},
+    });
+    storage.get({
+      key: 'settings',
+      success: (data) => {
+        if(data){
+          this.settings = JSON.parse(data);
+        }
+      },
+      fail:()=>{},
+    });
+  },
+
+  /*
+    onShow：熄屏再亮屏时，如果逐字动画被打断（canContinue=false 且
+    还有字符没打完），重新置 animating=true 续播 —— 修复"熄屏后
+    动画卡住"问题。
+  */
+  onShow(){
+    if(!this.canContinue && this.currentText && this.index < this.currentText.length){
+      this.animating = true;
+      this.zhuzi(this.currentText);
+    }
+  },
+
+  // onHide：熄屏时仅置标志位，让排队的定时器回调自然终止
+  onHide(){
+    this.animating = false;
+  },
+
+  /*
+    loadData：加载一个章节的剧本文件
+    - 'BE'/'TE' 是特殊章节号，映射到 chapterList 下标 32/33，
+      同时把 chapter 记为字符串，供 skipChapter 识别"最后一章"；
+    - 下标越界（自制剧情没写结局文件时会走到这）→ 显示"感谢游玩"；
+    - 文件读取失败同样兜底到 gameOver，杜绝卡在 bg.png 无法退出。
+  */
+  loadData(chapter, startScene, startDialogue){
+    console.log('加载章节', this.chapterList[chapter])
+    if(chapter==='BE'){this.loadData(32);this.chapter='BE';return}
+    if(chapter==='TE'){this.loadData(33);this.chapter='TE';return}
+    if(!this.chapterList[chapter]){
+      this.gameOver = true;
+      return;
+    }
+    file.readText({
+      uri: `/common/${this.chapterList[chapter]}.txt`,
+      success: (data)=> {
+        if(data){
+          // 整体替换对象，避免深层属性赋值不触发重渲染
+          this.gameData = { scenes: JSON.parse(data.text) };
+
+          // 有指定起始位置就跳过去（读档），否则从头开始
+          this.currentScene = (typeof startScene === 'number' && startScene >= 0) ? startScene : 0;
+          this.loadScene(this.currentScene, startDialogue);
+        }
+      },
+      fail: (code)=> {
+        console.log(`handling fail, code = ${code}`);
+        this.gameOver = true;
+      }
+    });
+  },
+
+  // 切换背景图
+  showBackground(image) {
+    this.Img = image;
+  },
+
+  /*
+    showDialogue：开始一段新对话
+    - 清空已显示文字，记录完整文本到 currentText（熄屏续播用）；
+    - canContinue=false 锁定推进，animating=true 启动逐字动画。
+  */
+  showDialogue(dialogue) {
+    this.showText = '';
+    this.pushLog(dialogue.character, dialogue.text);
+    this.character = dialogue.character;
+    this.canContinue = false;
+    this.index = 0;
+    this.currentText = dialogue.text;
+    this.animating = true;
+    this.zhuzi(dialogue.text);
+  },
+
+  /*
+    zhuzi：逐字动画（打字机）
+    - 每 tick 追加 1 字符，间隔 settings.textSpeed 毫秒；
+    - 回调用 function + self（Vela 兼容）；
+    - 打完后 canContinue=true 解锁推进。
+  */
+  zhuzi(text){
+    if (this.index < text.length){
+      this.showText += text.charAt(this.index);
+      this.index++;
+      var self = this;
+      this.timerId = setTimeout(function(){
+        if(self.animating) {
+          self.zhuzi(text);
+        }
+      }, this.settings.textSpeed);
+    }
+    else{
+      this.animating = false;
+      this.canContinue = true;
+      // 文本播完：若自动播放开启，等 600ms 自动推进下一句
+      this.scheduleAutoNext();
+    }
+  },
+
+  /*
+    ===== 自动播放（v1.1.1）=====
+
+    规则：
+      1. 文本逐字播完后，等待 600ms 自动调用 nextDialogue 继续；
+      2. 遇到选项场景不自动推进，等玩家选完后再继续；
+      3. 任何打断（开菜单、存档页、结局、教程、切场景动画等）
+         都要取消已排队的定时器，否则会在遮盖层背后偷偷推进剧情。
+
+    Vela 兼容：定时器回调用 function + var self，不用箭头函数。
+  */
+  // 取消待执行的自动推进
+  cancelAutoNext(){
+    this.autoWait = false;
+    if (this.autoTimer) {
+      clearTimeout(this.autoTimer);
+      this.autoTimer = 0;
+    }
+  },
+
+  // 判断当前是否允许排队自动推进
+  canAutoNext(){
+    if (!this.autoPlay) return false;
+    if (this.leaving) return false;                 // 结局/章节跳转中
+    if (this.menu) return false;                    // 快捷菜单打开
+    if (this.recovery !== 0) return false;          // 存/读档页打开
+    if (this.END !== '') return false;              // 已达成结局
+    if (this.gameOver) return false;                // 兜底页
+    if (this.tutorial) return false;                // 操作说明遮罩
+    if (this.sideMenu) return false;                // 侧滑菜单
+    if (this.logPage) return false;                 // LOG 页
+    if (this.inChoice) return false;                // 选项场景：等玩家选
+    var sc = this.gameData.scenes[this.currentScene];
+    if (sc && sc.choices !== undefined) return false;
+    return true;
+  },
+
+  /*
+    scheduleAutoNext：文本播完后排队自动推进。
+    只排队一次（autoWait 防重入），600ms 后再确认一次条件，
+    避免这 600ms 内玩家开了菜单却仍被推进。
+  */
+  scheduleAutoNext(){
+    if (!this.canAutoNext()) return;
+    if (this.autoWait) return;
+    this.autoWait = true;
+    var self = this;
+    this.autoTimer = setTimeout(function(){
+      self.autoTimer = 0;
+      self.autoWait = false;
+      // 600ms 内状态可能变化（玩家开菜单/点了下一句），再校验一次
+      if (!self.canAutoNext()) return;
+      if (!self.canContinue) return;   // 已在播下一句，避免重复
+      self.nextDialogue();
+    }, 600);
+  },
+
+  // 按钮：切换自动播放开/关
+  toggleAutoPlay(){
+    this.autoPlay = !this.autoPlay;
+    if (this.autoPlay) {
+      prompt.showToast({message: '自动播放已开启'});
+      // 当前这句已经播完的话，立即排队
+      if (this.canContinue && !this.inChoice) this.scheduleAutoNext();
+    } else {
+      prompt.showToast({message: '自动播放已关闭'});
+      this.cancelAutoNext();
+    }
+  },
+
+  /*
+    loadScene：进入某个场景
+    - 切背景、对话下标归零；
+    - 选项场景(choices)只显示选项层，不播对话。
+  */
+  loadScene(sceneIndex, startDialogue) {
+    // 切场景前取消已排队的自动推进，否则会在新场景里多推一句
+    this.cancelAutoNext()
+    const scene = this.gameData.scenes[sceneIndex];
+    // 场景不存在时兜底，避免 scene.background 抛错导致整页卡死
+    if (!scene) {
+      console.error('[loadScene] 场景不存在', sceneIndex)
+      this.inChoice = false
+      this.gameOver = true
+      return
+    }
+    this.showBackground(scene.background);
+    // 读档时保留指定的对话序号，正常推进时归零
+    this.currentDialogue = (typeof startDialogue === 'number' && startDialogue >= 0) ? startDialogue : 0;
+    if (scene.choices) {
+      // 选项场景：显示选项层，并解除上一场景遗留的推进锁
+      this.inChoice = true
+      this.canContinue = true
+      return
+    }
+    this.inChoice = false
+    // 空场景（无对话）直接跳到下一场景，避免 showDialogue(undefined) 抛错卡死
+    if (!scene.dialogues || !scene.dialogues.length) {
+      this.currentScene++
+      if (this.currentScene >= this.gameData.scenes.length) { this.gameOver = true; return }
+      this.loadScene(this.currentScene)
+      return
+    }
+    this.showDialogue(scene.dialogues[this.currentDialogue]);
+  },
+
+  /*
+    nextDialogue：点击画面推进剧情（核心状态机）
+    前置守卫：菜单/存档页/结局页/兜底页打开中、无数据、选项场景、
+    动画未播完 —— 均直接忽略点击。
+    之后按优先级判断：
+      1. 场景内还有下一句 → 播下一句；
+      2. 场景播完且不是最后场景 → 跳下一场景（toScenes 可跳多格）；
+      3. 已是最后场景 → 看最后一句的特殊字段：
+         END    → 达成结局，记录 HE/BE；
+         branch → 比对玩家选项序列，命中进 HE 章节，否则进 BE；
+         都没有 → 黑图过渡 3 秒后进入下一章节。
+  */
+  /*
+    跳转到指定结局章节。
+    剧情文件里的写法（任一即可）：
+      { "text": "...", "ending": "b006" }        跳转到 chapterList 中名为 b006 的章节
+      { "text": "...", "endChapter": "b006" }
+      { "text": "...", "ending": "b006", "endingName": "TRUE END" }  同时记录结局名
+    只有当前这一句被执行到才会跳转，正常线性播放到该句以外的剧情不受影响。
+  */
+  gotoEnding(dialogue) {
+    const target = dialogue.ending || dialogue.endChapter;
+    // 注意：这里不能设置 this.END，否则结局覆盖层会立刻弹出（画面闪一下结局）
+    // 结局名只在“结局剧情播完”时才记录
+    const idx = this.chapterList.indexOf(target);
+    if (idx < 0) {
+      console.error('[结局] 找不到章节', target);
+      this.gameOver = true;
+      return;
+    }
+    // 结局播完 → 停留显示结局页（不自动跳），玩家点“返回主页”才离开
+    if (dialogue.endingName && target === 'b001') {
+      this.END = dialogue.endingName;
+      this.getFin(dialogue.endingName);
+      this.inChoice = false;
+      this.canContinue = false;
+      this.leaving = false;
+      return;
+    }
+    this.leaving = true;
+    this.inChoice = false;
+    this.canContinue = false;   // 锁住推进，等待跳转完成
+    this.showText = '';
+    this.Img = 'black.png';
+    var self = this;
+    setTimeout(function () {
+      self.chapter = idx;
+      self.currentScene = 0;
+      self.currentDialogue = 0;
+      self.END = '';
+      self.loadData(idx);
+      self.leaving = false;
+    }, 300);
+  },
+
+  nextDialogue() {
+    if (this.leaving) return;   // 结局跳转进行中，忽略点击
+    if (this.menu || this.recovery !== 0 || this.END !== '' || this.gameOver) return;
+    if (this.gameData.scenes.length === 0) return;
+    if (this.gameData.scenes[this.currentScene] && this.gameData.scenes[this.currentScene].choices !== undefined) return;
+    if (!this.canContinue) return;
+    this.scrollToTop();
+    this.canContinue = false;
+    const scene = this.gameData.scenes[this.currentScene];
+    // ===== 结局跳转：无论是否在场景/章节末尾，只要当前这句带 ending 字段就立即跳转 =====
+    const cur = scene.dialogues[this.currentDialogue];
+    if (cur && (cur.ending !== undefined || cur.endChapter !== undefined)) {
+      this.gotoEnding(cur);
+      return;
+    }
+    /*
+      END 结局：必须在这里就地判定。
+      原实现只在"本场景是章节最后一场"的 else 分支里检查 END，
+      导致位于章节中段的结局（如第 13、25 场）永远不触发。
+      现在任意一句带 END 都立即达成结局。
+    */
+    if (cur && cur.END !== undefined) {
+      this.achieveEnding(cur.END);
+      return;
+    }
+    if (this.currentDialogue < scene.dialogues.length - 1) {
+      this.currentDialogue++;
+      this.showDialogue(scene.dialogues[this.currentDialogue]);
+    } else if (this.currentScene < this.gameData.scenes.length - 1) {
+      if(scene.dialogues[this.currentDialogue].toScenes !== undefined){
+        console.log('跳转场景[选项]')
+        this.currentScene += scene.dialogues[this.currentDialogue].toScenes;
+        this.loadScene(this.currentScene);
+      }else{
+        console.log('跳转场景')
+        this.currentScene++;
+        this.loadScene(this.currentScene);
+      }
+    } else {
+      if(scene.dialogues[this.currentDialogue].END !== undefined){
+        this.achieveEnding(scene.dialogues[this.currentDialogue].END);
+      }else if(scene.dialogues[this.currentDialogue].branch !== undefined){
+        console.log(this.choice)
+        console.log(scene.dialogues[this.currentDialogue].branch.choices)
+        if(JSON.stringify(this.choice)===JSON.stringify(scene.dialogues[this.currentDialogue].branch.choices)){
+          console.log('跳转章节[HE]')
+          this.chapter = scene.dialogues[this.currentDialogue].branch.toChapter;
+          this.loadData(this.chapter);
+          this.currentScene = 0;
+          this.currentDialogue = 0;
+        }
+        else{
+          console.log('跳转章节[BE]')
+          this.chapter = "BE";
+          this.loadData(this.chapter);
+          this.currentScene = 0;
+          this.currentDialogue = 0;
+        }
+      }else{
+        // 章末：先黑屏过渡，再进下一章。必须先把场景/对话归零，否则新章节从旧场景号开始 → 黑屏无文本
+        this.Img = 'black.png';
+        this.inChoice = false;
+        this.showText = '';
+        this.canContinue = false;
+        this.leaving = true;      // 切章期间锁住点击，避免过渡时点图片触发跳转
+        var self = this;
+        setTimeout(function () {
+          self.chapter++;
+          self.currentScene = 0;
+          self.currentDialogue = 0;
+          self.loadData(self.chapter);
+          self.leaving = false;
+        }, 1200);
+      }
+    }
+  },
+
+  /*
+    onSwipe：全局手势
+    - 右滑：结局页/兜底页→回主页；存档页→关存档；菜单→关菜单（逐级退出）；
+    - 左滑：正常游玩状态下打开快捷菜单。
+  */
+  onSwipe(e) {
+    // 先处理覆盖层的关闭（任意方向都能关）
+    if (this.logPage) { this.logPage = false; return; }
+    if (this.sideMenu) { this.sideMenu = false; return; }
+
+    // 从右往左滑（left）→ 唤出侧菜单
+    if (e.direction == 'left') {
+      if (this.END === '' && this.recovery === 0 && !this.menu && !this.gameOver) {
+        this.openSideMenu(); return;
+      }
+    }
+    // 从左往右滑（right）→ 结局/兜底页回主页、关闭其它层
+    if (e.direction == 'right') {
+      if (this.END !== '') { router.replace({uri: "/pages/index"}); return; }
+      if (this.gameOver && !this.menu) { router.replace({uri: "/pages/index"}); return; }
+      if (this.recovery !== 0) { this.recovery = 0; return; }
+      if (this.menu) { this.menu = false; return; }
+    }
+    if (e.direction == 'left') {
+      if (this.END === '' && this.recovery === 0 && !this.menu && !this.gameOver) {
+        this.openMenu();
+      }
+    }
+  },
+
+  // 打开快捷菜单
+  openMenu() {
+    this.cancelAutoNext();    // 自动播放：取消待推进，避免在菜单背后偷跑剧情
+    this.saveMode = 1;        // 默认「保存」状态
+    this.refreshSaveList();
+    this.menu = true;
+  },
+
+  /*
+    back：覆盖层返回逻辑
+    - 'c'：关闭当前覆盖层（优先关存档页，其次关菜单）；
+    - 'e'：直接回主界面（router.replace 不留历史栈）。
+  */
+  back(a){
+    if(a=='c'){
+      if(this.recovery!==0){this.recovery = 0}
+      else if(this.menu){this.menu = false}
+    }
+    else if(a=='e'){router.replace({uri: "/pages/index"})}
+  },
+
+  /*
+    selectChoice：玩家做出选项
+    - 把选项序号 push 进 choice 数组（branch 判定时比对）；
+    - 按选项的 nextScene 偏移跳转场景。
+  */
+  selectChoice(choiceIndex) {
+    if (this.choiceLock) return
+    const scene = this.gameData.scenes[this.currentScene]
+    if (!scene || !scene.choices || !scene.choices[choiceIndex]) {
+      console.error('[选择] 无效选项', this.currentScene, choiceIndex)
+      return
+    }
+    this.choiceLock = true
+
+    // 不用 push 原地改数组：改为重新赋值，规避响应式数据对数组原地修改的兼容问题
+    this.choice = this.choice.concat([choiceIndex])
+    console.log('选择选项', choiceIndex, this.choice)
+
+    // ===== 选项上的结局跳转：该选项带 ending / endChapter 时直接跳转，忽略 nextScene =====
+    const picked = scene.choices[choiceIndex]
+    if (picked.ending !== undefined || picked.endChapter !== undefined) {
+      this.choiceLock = false
+      this.gotoEnding(picked)
+      return
+    }
+
+    const nextSceneIndex = scene.choices[choiceIndex].nextScene
+    let target = this.currentScene + (typeof nextSceneIndex === 'number' ? nextSceneIndex : 1)
+    if (!this.gameData.scenes[target]) {
+      console.error('[选择] 目标场景越界，退化为下一场景', target)
+      target = this.currentScene + 1
+    }
+
+    // 先关选项层，再跳场景，避免选项层残留挡住后续点击
+    this.inChoice = false
+    this.currentScene = target
+    this.loadScene(this.currentScene)
+
+    var self = this
+    setTimeout(function () { self.choiceLock = false }, 300)
+  },
+
+  // ===== 菜单存档 =====
+  setSaveMode(m){
+    this.saveMode = m;
+    prompt.showToast({message: m===1 ? '点击槽位保存' : '点击槽位加载'});
+  },
+
+  // 构建存档槽列表（固定显示 8 格，空槽显示“空存档”）
+  refreshSaveList(){
+    /*
+      存档槽规则（本次修改）：
+      1. 存档位置固定，不再"按顺序占位"。任意空槽都能直接存，
+         中间留空不会导致后续存档往前挤。
+      2. 删除槽位只把该格清空，其它槽位的编号和位置一律不动，
+         这样读档不会因为数组下标变化而错位（旧实现 push/splice
+         造成过"存到第 3 格却读成第 2 格"的问题）。
+      3. 槽位总数 = 已有存档最高下标 + 1，再额外留 1 个空槽用于新建；
+         超过 4 格自动分页，每页 4 格（2x2 网格）。
+    */
+    var list = [];
+    var data = this.recoveryData || [];
+    // 找出已用到的最大下标，保证槽位数量覆盖所有已存进度
+    var maxIdx = -1;
+    for (var j = 0; j < data.length; j++) {
+      if (data[j]) maxIdx = j;
+    }
+    // 已有存档 + 1 个空槽（用于新建到新位置）
+    var total = Math.max(4, maxIdx + 2);
+    for (var i = 0; i < total; i++) {
+      var d = data[i];
+      if (d) {
+        var t = d.text || '';
+        if (t.length > 10) t = t.substring(0, 10) + '...';
+        list.push({
+          label: '存档 ' + (i + 1),
+          sub: t || (d.chapterName || ('第' + (d.chapter + 1) + '章')),
+          bg: '',
+          hasBg: false,
+          empty: false,
+          index: i
+        });
+      } else {
+        list.push({ label: '空存档 ' + (i + 1), sub: '', bg: '', hasBg: false, empty: true, index: i });
+      }
+    }
+    this.saveList = list;
+    // 分页：每页 4 个
+    this.pageCount = Math.max(1, Math.ceil(list.length / 4));
+    if (this.page >= this.pageCount) this.page = this.pageCount - 1;
+    this.applyPage();
+  },
+
+  applyPage(){
+    var start = this.page * 4;
+    var page = this.saveList.slice(start, start + 4);
+    while (page.length < 4) {
+      page.push({ label: '空存档', sub: '', empty: true, index: -1, pos: -1 });
+    }
+    // 给每个槽位标记它在页内的位置，模板直接用
+    // 按横屏 2x2 网格算出竖屏绝对坐标
+    // 横屏坐标 -> 竖屏: left = 336 - v - h, top = u
+    for (var k = 0; k < page.length; k++) {
+      page[k].pos = k;
+      var u = (k % 2 === 0) ? 45 : 245;      // 横屏横向位置
+      var v = (k < 2) ? 80 : 176;            // 横屏纵向位置
+      page[k].ty = u;                         // 竖屏 top = 横屏 u
+      page[k].lx = 336 - v;                   // 竖屏 left = 336 - 横屏 v
+    }
+    this.pageList = page;
+    this.row1 = page.slice(0, 2);
+    this.row2 = page.slice(2, 4);
+  },
+
+  prevPage(){
+    if (this.page > 0) { this.page--; this.applyPage(); }
+  },
+  nextPage(){
+    if (this.page < this.pageCount - 1) { this.page++; this.applyPage(); }
+  },
+
+  // 点击存档槽
+  onSaveSlot(pos){
+    var slot = null;
+    for (var i = 0; i < this.pageList.length; i++) {
+      if (this.pageList[i].pos === pos) { slot = this.pageList[i]; break; }
+    }
+    if (!slot || slot.index < 0) return;
+    if (this.saveMode === 1) {
+      this.saveToSlot(slot.index);
+    } else if (this.saveMode === 2) {
+      if (this.recoveryData[slot.index]) this.loadRecoveryData(slot.index);
+      else prompt.showToast({message: '该槽位为空'});
+    } else {
+      prompt.showToast({message: '请先点上方“保存”或“加载”'});
+    }
+  },
+
+  onDeleteSlot(pos){
+    var slot = null;
+    for (var i = 0; i < this.pageList.length; i++) {
+      if (this.pageList[i].pos === pos) { slot = this.pageList[i]; break; }
+    }
+    if (!slot || slot.index < 0) return;
+    if (!this.recoveryData[slot.index]) {
+      prompt.showToast({message: '该槽位为空'});
+      return;
+    }
+    this.deleteSlotByIndex(slot.index);
+  },
+
+  saveToSlot(idx){
+    var data = {
+      chapter: this.chapter,
+      chapterName: this.chapterList[this.chapter] || '',
+      currentScene: this.currentScene,
+      currentDialogue: this.currentDialogue,
+      choice: this.choice,
+      bg: this.Img,
+      text: this.currentText || this.showText || '',
+      time: Date.now()
+    };
+    var list = this.recoveryData.slice();
+    list[idx] = data;
+    this.recoveryData = list;
+    this.saveData();
+    this.refreshSaveList();
+    prompt.showToast({message: '已保存到 ' + (idx + 1)});
+  },
+
+  // 长按删除
+  deleteSlotByIndex(gi){
+    /*
+      注意：这里不能用 splice。
+      splice 会让后面的存档整体前移，导致"存档 3"变成"存档 2"，
+      玩家看到的编号和实际内容对不上（本次要修的错位 bug）。
+      改为把该槽位置空，其余槽位下标与编号保持不变。
+      使用 null 占位而非 delete，保持数组长度，slice 复制后也能稳定写回。
+    */
+    var list = this.recoveryData.slice();
+    list[gi] = null;
+    this.recoveryData = list;
+    this.saveData();
+    this.refreshSaveList();
+    prompt.showToast({message: '已删除存档 ' + (gi + 1)});
+  },
+
+  resumeGame(){
+    this.menu = false;
+  },
+
+  closeTutorial(){
+    this.tutorial = false;
+    storage.set({ key: 'tutorialDone', value: JSON.stringify(1) });
+  },
+
+  // ===== 侧滑小菜单 =====
+  openSideMenu(){
+    if (this.END !== '' || this.gameOver || this.recovery !== 0 || this.menu) return;
+    this.sideMenu = true;
+  },
+  closeSideMenu(){ this.sideMenu = false; },
+
+  doSkipScene(){
+    this.sideMenu = false;
+    this.skipScene(1);
+  },
+  doSkipChapter(){
+    this.sideMenu = false;
+    this.skipChapter();
+  },
+
+  openLog(){
+    this.sideMenu = false;
+    this.logPage = true;
+  },
+  closeLog(){ this.logPage = false; },
+
+  // 记录已读文本（只记玩家实际看过的）
+  pushLog(character, text){
+    if (!text) return;
+    var line = character ? (character + '：' + text) : text;
+    var list = this.logList.concat([line]);
+    if (list.length > 500) list = list.slice(list.length - 500);
+    this.logList = list;
+  },
+
+  // 返回主菜单（主页菜单），不是回到游戏
+  backToTitle(){
+    this.menu = false;
+    router.replace({uri: '/pages/index'});
+  },
+
+  // 打开存档页(1)或读档页(2)
+  toRecoveryPage(a){
+    this.recovery = a;
+  },
+
+  /*
+    saveRecoveryData：保存/覆盖/新建存档
+    存档内容：章节号 + 场景号 + 对话号 + 已做选项序列。
+  */
+  saveRecoveryData(idx){
+    const data = {
+      chapter: this.chapter,
+      currentScene: this.currentScene,
+      currentDialogue: this.currentDialogue,
+      choice: this.choice,
+    }
+    if(idx === 'new'){
+      // 重新赋值而非 push，规避响应式数组原地修改的兼容问题
+      this.recoveryData = this.recoveryData.concat([data]);
+      prompt.showToast({message: '保存成功'})
+    }else{
+      var list = this.recoveryData.slice();
+      list[idx] = data;
+      this.recoveryData = list;
+      prompt.showToast({message: '覆盖成功'})
+    }
+    this.saveData()
+  },
+
+  // 长按删除某个存档
+  deleteRecoveryData(idx){
+    var list = this.recoveryData.slice();
+    list.splice(idx, 1);
+    this.recoveryData = list;
+    this.saveData()
+    prompt.showToast({message: '删除成功'})
+  },
+
+  // 读取存档：恢复四章状态字段后重新加载章节文件
+  loadRecoveryData(idx){
+    const data = this.recoveryData[idx];
+    console.log('加载存档', data)
+    this.chapter = data.chapter;
+    this.choice = data.choice || [];
+    this.recovery = 0;
+    this.menu = false;
+    this.loadData(this.chapter, data.currentScene, data.currentDialogue);
+  },
+
+  /*
+    skipScene：跳过当前场景
+    安全判定：最后一句带 toScenes/END/branch、或本场景是选项场景、
+    或已是本章最后场景时，禁止跳过（防跳过重要剧情造成状态错乱）。
+  */
+  skipScene(a){
+    // 选项场景没有 dialogues，直接跳过会抛错，先拦截
+    if (this.inChoice) {
+      this.menu = false;
+      prompt.showToast({message: '选项场景无法跳过'});
+      return
+    }
+    if(this.gameData.scenes[this.currentScene].dialogues[this.gameData.scenes[this.currentScene].dialogues.length-1].toScenes ==undefined && this.gameData.scenes[this.currentScene].choices==undefined && this.gameData.scenes[this.currentScene].dialogues[this.gameData.scenes[this.currentScene].dialogues.length-1].END==undefined && this.gameData.scenes[this.currentScene].dialogues[this.gameData.scenes[this.currentScene].dialogues.length-1].branch==undefined&&this.currentScene+a<this.gameData.scenes.length){
+      this.currentScene+=a;
+      this.loadScene(this.currentScene);
+      this.menu = false;
+    }else{
+      this.menu = false;
+      prompt.showToast({message: '重要剧情或结尾，无法跳过'})
+    }
+  },
+
+  /*
+    skipChapter：跳过整个章节
+    - 章节 2/19/25/26 含关键选项，跳过会导致 choice 序列缺失，禁止；
+    - 31(=b501 HE) 及 BE/TE 已是结局章节，禁止；
+    - 其余章节黑图过渡 3 秒后切下一章。
+  */
+  skipChapter(){
+    if(this.chapter==31||this.chapter=='TE'||this.chapter=='BE'){
+      prompt.showToast({message: '最后一章无法跳过'})
+    }else{
+      this.Img = 'bg.png';
+      this.menu = false;
+      this.inChoice = false;
+      setTimeout(() => {
+        this.chapter++;
+        this.loadData(this.chapter);
+        this.currentScene = 0;
+        this.currentDialogue = 0;
+      }, 3000);
+    }
+  },
+
+  // 把存档数组写回本地存储
+  saveData(){
+    storage.set({
+      key: 'recoveryData',
+      value: JSON.stringify(this.recoveryData),
+      success: () => {},
+      fail:()=>{},
+    })
+  },
+
+  /*
+    getFin：记录结局达成情况
+    storage 中 fin 结构 {"HE":bool,"BE":bool}；
+    两者皆 true 时主界面解锁 TRUE END 按钮。
+  */
+  /*
+    achieveEnding：达成结局的统一入口
+    1. 设置 END → 弹出结局覆盖层（页面原有 UI，不改）；
+    2. 记录 HE/BE 进度（getFin，供 TRUE END 解锁）；
+    3. 写入收集系统：把结局 id 存进 storage 的 'endings'。
+       只存 id 前缀（如 "BAD END1"），主页收集页按 id 比对点亮。
+  */
+  achieveEnding(name){
+    this.cancelAutoNext();   // 达成结局：停掉自动播放，避免继续排队
+    this.END = name;
+    this.getFin(name);
+    this.markCollected(name);
+    this.canContinue = false;
+  },
+
+  // 把结局 id 记进收集列表（重复达成不重复写入）
+  markCollected(name){
+    if (!name) return;
+    var id = this.endingId(name);
+    var self = this;
+    storage.get({
+      key: 'endings',
+      success: function(data){
+        var list = [];
+        if (data) { try { list = JSON.parse(data) || []; } catch (e) { list = []; } }
+        if (list.indexOf(id) < 0) {
+          list.push(id);
+          storage.set({ key: 'endings', value: JSON.stringify(list) });
+        }
+      },
+      fail: function(){
+        storage.set({ key: 'endings', value: JSON.stringify([id]) });
+      }
+    });
+  },
+
+  /*
+    endingId：从结局全名里取出 id 前缀。
+    "BAD END1 「自失」"        → "BAD END1"
+    "TRUE END 「キミの…」"      → "TRUE END"
+    没有「」时回退成整串，保证一定能存下。
+  */
+  endingId(name){
+    var s = String(name);
+    var cut = s.indexOf('「');
+    if (cut > 0) return s.substring(0, cut).replace(/\s+$/, '');
+    return s;
+  },
+
+  getFin(a){
+    let fin = {};
+    storage.get({
+      key: 'fin',
+      success: (data) => {
+        if(data){
+          fin = JSON.parse(data);
+        }else{
+          fin = {"HE": false, "BE": false}
+        }
+        if(a=="Happy Ending"){
+          fin.HE = true;
+        }else if(a=="Bad Ending"){
+          fin.BE = true;
+        }
+        this.saveFin(fin);
+      },
+      fail:()=>{},
+    });
+  },
+
+  // 把结局记录写回本地存储
+  saveFin(a){
+    storage.set({
+      key: 'fin',
+      value: JSON.stringify(a),
+      success: () => {},
+      fail:()=>{},
+    })
+  },
+
+  // 调试用：打印存档内容
+  consoleData(idx){
+    console.log('存档数据', this.recoveryData[idx])
+  },
+
+  // 预留：推进对话时把滚动区拉回顶部（Vela scroll 暂无合适 API，空实现）
+  scrollToTop() {
+  },
+}
+</script>
+
+<style>
+/*
+  ============================================================
+  样式部分
+  ============================================================
+*/
+/* 根容器：固定 336x480，超出裁切 */
+.page {
+  width: 336px;
+  height: 480px;
+  overflow: hidden;
+}
+/* 图片层：黑底兜底，防止图片加载间隙闪白 */
+.image-layer {
+  width: 336px;
+  height: 480px;
+  background-color: #000000;
+}
+/* 全屏背景图 */
+.full-img {
+  width: 336px;
+  height: 480px;
+}
+/*
+  左侧文字面板背景：160px 宽全高竖条。
+  50% 透明珊瑚粉 + 右侧 3px 深灰分割线，横屏视角即底部对话框底条。
+*/
+/* 沉浸式阅读：纯黑背景层 */
+.immerse-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 336px;
+  height: 480px;
+  background-color: #000000;
+}
+.text-panel-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 160px;
+  height: 480px;
+  background-color: rgba(90, 100, 112, 0.66);
+  border-right: 3px solid rgba(40, 46, 54, 0.6);
+}
+/*
+  旋转文字容器（核心技巧）：
+  - 尺寸 480x160（与面板"旋转后"的尺寸一致）；
+  - left:160px + transform-origin:0 0 + rotate(90deg)：
+    旋转后恰好变为 160x480 覆盖左侧面板，且内部排版即为横屏阅读方向；
+  - overflow:hidden 裁掉旋转后超出的部分。
+*/
+.text-rotated {
+  position: absolute;
+  /* 480 宽的布局盒贴住页面右边缘（right:0），左边界自然落在 -144：
+     盒子 x 范围 -144~336，不再向右溢出 304px（横向抖动/拖动就是它造成的）。
+     配合 transform-origin(152,152) 把旋转中心补偿回来，
+     旋转后的视觉位置与原来完全一致（x = 160 - 内部top，y = 内部left）。 */
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 160px;
+  transform: rotate(90deg);
+  transform-origin: 152px 152px;
+  overflow: hidden;
+}
+/*
+  角色名胶囊：left:8 在容器最左端 → 旋转后位于面板顶部
+  （横屏视角的最左端）。圆角 17 = 高度一半，形成胶囊形。
+*/
+.char-name-h {
+  position: absolute;
+  left: 8px;
+  top: 63px;
+  width: 100px;
+  height: 34px;
+  background-color: #5A6470;
+  border-radius: 17px;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+/*
+  对话滚动区：left:120（角色名之后）宽 260 高 144。
+  144px ≈ 22px 字号显示 5~6 行；超出部分由 scroll 组件裁切，
+  用户可上下滑动查看，点击则推进对话。
+*/
+.dialogue-scroll-h {
+  position: absolute;
+  left: 120px;
+  top: 8px;
+  width: 260px;
+  height: 144px;
+}
+/* 对话文字本体：字号由设置动态绑定（内联 style） */
+.dialogue-text-h {
+  color: #FFFFFF;
+  font-weight: bold;
+  width: 100%;
+}
+/*
+  退出按钮：left:392 位于容器右端 → 旋转后面板底部
+  （横屏视角最右端），与角色名对称。
+*/
+.exit-btn-h {
+  position: absolute;
+  left: 392px;
+  top: 63px;
+  width: 80px;
+  height: 34px;
+  background-color: #5A6470;
+  border-radius: 17px;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+/*
+  自动播放按钮：放在「菜单」正上方（横屏视角的上方）。
+  旋转坐标里 inner top 越大 → 横屏越靠上：
+    菜单占 top 63~97，本按钮放 top 105~139，间隔 8px，不重叠；
+  left 与菜单对齐 392，宽度也用 80，视觉上成一列。
+  「自动·开」5 个字符，字号 14px 才能放进 80px 内。
+  关闭态用暗灰，开启态用青绿高亮，侧握时一眼能看出状态。
+*/
+.auto-btn-h {
+  position: absolute;
+  left: 392px;
+  top: 105px;
+  width: 80px;
+  height: 34px;
+  background-color: #464E58;
+  border-radius: 17px;
+  color: #C8CDD4;
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+.auto-btn-on {
+  background-color: #3F8F6B;
+  color: #FFFFFF;
+}
+/* 选项覆盖层：全屏透明，只承载两个选项按钮 */
+.choice-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 336px;
+  height: 480px;
+}
+/* 选项按钮：水平居中(left:58 = (336-220)/2)，竖向位置内联指定 */
+/* 立绘：固定铺满 336x480 */
+.sprite-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 336px;
+  height: 480px;
+}
+/* 选项层：480x336 的横向区域，绕 (240,240) 旋转后铺满 336x480 */
+.choice-rotated {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 336px;
+  transform: rotate(90deg);
+  transform-origin: 240px 240px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* 选项过多时可在旋转空间内竖向滚动 */
+.choice-inner {
+  width: 480px;
+  height: 336px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* 菜单层：与选项层同样的旋转参数 */
+.menu-rotated {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 336px;
+  transform: rotate(90deg);
+  transform-origin: 240px 240px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.choice-btn {
+  width: 400px;
+  height: 52px;
+  margin-top: 12px;
+  background-color: #5A6470;
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+}
+/* 深色半透明覆盖层（菜单/存档/读档通用底） */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 336px;
+  height: 480px;
+  background-color: rgba(0, 0, 0, 0.75);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/*
+  返回按钮：z-index:100 + DOM 中位于全屏 scroll 之后，
+  防止被遮挡导致"按了没反应"。
+*/
+.back-btn {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 70px;
+  height: 40px;
+  background-color: #5A6470;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  z-index: 100;
+}
+/* 覆盖层滚动列表 */
+.overlay-scroll {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 336px;
+  height: 480px;
+  overflow: hidden;
+  flex-direction: column;
+  align-items: center;
+}
+/* 覆盖层标题 */
+.overlay-label {
+  width: 280px;
+  height: 50px;
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 15px;
+}
+/* 覆盖层通用大按钮 */
+.overlay-btn {
+  width: 260px;
+  height: 46px;
+  background-color: #5A6470;
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 15px;
+}
+/* 浅色覆盖层（结局页/感谢游玩页） */
+.overlay-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 336px;
+  height: 480px;
+  background-color: rgba(255, 255, 255, 0.92);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* 结局页小字标题 */
+.ending-text {
+  font-size: 26px;
+  color: #333333;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+}
+/* 结局页大字结局名 */
+.ending-title {
+  font-size: 30px;
+  color: #5A6470;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* ===== 菜单（横屏）===== */
+/* 横向按钮行：两个 190 宽按钮，间距 10，总宽 390 */
+.menu-row {
+  width: 480px;
+  height: 52px;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+.menu-btn-sm {
+  width: 190px;
+  height: 44px;
+  margin-left: 5px;
+  margin-right: 5px;
+  background-color: #5A6470;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: bold;
+  text-align: center;
+}
+/* 存档列表：中间区域，高 336-52-52-16 = 216 */
+.save-area {
+  width: 480px;
+  height: 210px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.save-row {
+  width: 424px;
+  height: 92px;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+/* 存档长方形：190 宽，高度按容量 */
+.save-item {
+  width: 200px;
+  height: 84px;
+  margin-left: 6px;
+  margin-right: 6px;
+  border-radius: 8px;
+  background-color: #5A6470;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+/* 空槽：更暗的灰 */
+.save-item-empty {
+  background-color: #3A3F46;
+}
+/* 65% 黑色长条，显示存档名 */
+.save-name {
+  width: 196px;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+}
+.save-sub {
+  width: 196px;
+  color: #D0D4DA;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 4px;
+}
+/* 空槽：纯灰底 + 文字，不加载图片 */
+.save-empty {
+  width: 200px;
+  height: 84px;
+  color: #8A9098;
+  font-size: 15px;
+  text-align: center;
+}
+
+
+.page-row {
+  height: 34px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.page-btn {
+  width: 110px;
+  height: 30px;
+  margin-left: 8px;
+  margin-right: 8px;
+  background-color: #4A525C;
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-size: 15px;
+  text-align: center;
+}
+.page-info {
+  width: 90px;
+  color: #C8CCD2;
+  font-size: 15px;
+  text-align: center;
+}
+
+
+/* ===== 侧滑小菜单：横屏一半宽 240，高 336 ===== */
+.side-menu {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 336px;
+  height: 480px;
+  background-color: transparent;
+}
+/* 只在左半屏铺底色 */
+.side-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 168px;
+  height: 480px;
+  background-color: rgba(20, 24, 30, 0.92);
+}
+/* 旋转容器：240x336 → 旋转后 336x480 高度，宽度 240 */
+.side-rotated {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 168px;
+  transform: rotate(90deg);
+  transform-origin: 156px 156px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.side-btn {
+  width: 430px;
+  height: 32px;
+  margin-top: 6px;
+  background-color: #5A6470;
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: bold;
+  text-align: center;
+}
+.side-close {
+  width: 430px;
+  height: 26px;
+  margin-top: 8px;
+  background-color: #3A3F46;
+  border-radius: 6px;
+  color: #C8CCD2;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* ===== LOG ===== */
+.log-overlay {
+  background-color: rgba(0, 0, 0, 0.92);
+}
+.log-rotated {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 336px;
+  transform: rotate(90deg);
+  transform-origin: 240px 240px;
+  flex-direction: column;
+  align-items: center;
+}
+.log-scroll {
+  width: 460px;
+  height: 280px;
+  flex-direction: column;
+}
+.log-line {
+  width: 450px;
+  color: #FFFFFF;
+  font-size: 16px;
+  text-align: left;
+  margin-top: 6px;
+}
+
+
+
+
+/* 按钮：竖屏上是 44 宽 x 190 高的竖条，旋转后变横向长条 */
+
+/* 存档槽：竖屏 84 宽 x 190 高，旋转后是横向卡片 */
+
+
+
+/* 翻页 */
+
+
+
+
+/* ===== 首屏教程（横屏） ===== */
+.tut-overlay {
+  background-color: rgba(0, 0, 0, 0.94);
+}
+.tut-rotated {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 480px;
+  height: 336px;
+  transform: rotate(90deg);
+  transform-origin: 240px 240px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.tut-title {
+  width: 440px;
+  color: #FFFFFF;
+  font-size: 30px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.tut-line {
+  width: 440px;
+  color: #D8DCE2;
+  font-size: 20px;
+  text-align: left;
+  margin-top: 7px;
+}
+.tut-btn {
+  width: 200px;
+  height: 42px;
+  margin-top: 20px;
+  background-color: #5A6470;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+}
+
+</style>

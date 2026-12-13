@@ -1,0 +1,10 @@
+{
+ "title": "结局收集",
+ "list": [
+  { "id": "BAD END1", "name": "BAD END1 「自失」" },
+  { "id": "BAD END2", "name": "BAD END2 「后悔」" },
+  { "id": "BAD END3", "name": "BAD END3 「想见你」" },
+  { "id": "NORMAL END", "name": "NORMAL END 「与你相恋」" },
+  { "id": "TRUE END", "name": "TRUE END 「爱上了你的虚假」" }
+ ]
+}

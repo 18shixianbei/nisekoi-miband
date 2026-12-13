@@ -1,0 +1,294 @@
+[
+ {
+  "background": "n_setuna_cafe_egao.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「嗯——该怎么办才好呢」"
+   },
+   {
+    "character": "刹那",
+    "text": "「……好，决定了！」"
+   },
+   {
+    "character": "刹那",
+    "text": "「就要B午餐套餐」"
+   },
+   {
+    "character": "",
+    "text": "第二天，她又出现在了我打工的店里"
+   },
+   {
+    "character": "",
+    "text": "「吃白食的犯人怎么又跑到这儿来了……」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_cafe_oko.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「不是吃白食饭，是刹那啦」"
+   },
+   {
+    "character": "刹那",
+    "text": "「要好好叫我的名字啦」"
+   },
+   {
+    "character": "",
+    "text": "刹那板着脸，"
+   },
+   {
+    "character": "",
+    "text": "把松饼送进嘴里"
+   },
+   {
+    "character": "",
+    "text": "然后……"
+   },
+   {
+    "character": "",
+    "text": "店长笑眯眯地看着她的样子"
+   },
+   {
+    "character": "",
+    "text": "（这到底是什么情况啊）"
+   },
+   {
+    "character": "",
+    "text": "我悄悄凑到店长耳边"
+   },
+   {
+    "character": "",
+    "text": "「怎么今天她也在啊？」"
+   },
+   {
+    "character": "店长",
+    "text": "「嗯？啊啊」"
+   },
+   {
+    "character": "店长",
+    "text": "「其实那次之后，我们联系上了她的家人」"
+   },
+   {
+    "character": "店长",
+    "text": "「当然，那笔钱当时就还上了」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_cafe_egao.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「你看，我就不是吃白食的犯人吧」"
+   },
+   {
+    "character": "刹那",
+    "text": "「随便下结论可不好哦？」"
+   },
+   {
+    "character": "",
+    "text": "「结果上是那样也说不定……」"
+   },
+   {
+    "character": "",
+    "text": "「话说回来，你凭什么那么神气啊」"
+   },
+   {
+    "character": "",
+    "text": "店长嗓门太大，话全被她听见了"
+   },
+   {
+    "character": "店长",
+    "text": "「还有啊，你听我说，樱井君」"
+   },
+   {
+    "character": "店长",
+    "text": "「她说我们咖啡店的餐点太绝了」"
+   },
+   {
+    "character": "店长",
+    "text": "「好吃到想天天吃，所以她说一定要来我们这儿打工」"
+   },
+   {
+    "character": "店长",
+    "text": "「我可高兴坏了」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_cafe_magao.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「樱井君？」"
+   },
+   {
+    "character": "",
+    "text": "刹那一脸疑惑地歪了歪头"
+   },
+   {
+    "character": "",
+    "text": "「啊……」"
+   },
+   {
+    "character": "",
+    "text": "「樱井秋文，是我的名字」"
+   },
+   {
+    "character": "刹那",
+    "text": "「哦——」"
+   },
+   {
+    "character": "刹那",
+    "text": "「明明是樱花，却是秋天，有点怪呢」"
+   },
+   {
+    "character": "",
+    "text": "「……这么说来确实」"
+   },
+   {
+    "character": "店长",
+    "text": "「总之，就是这么回事」"
+   },
+   {
+    "character": "",
+    "text": "店长拍了拍我的肩膀"
+   },
+   {
+    "character": "店长",
+    "text": "「她从今天开始就在我们店里打工了」"
+   },
+   {
+    "character": "店长",
+    "text": "「你多教教她吧？」"
+   },
+   {
+    "character": "",
+    "text": "「为什么是我……」"
+   },
+   {
+    "character": "店长",
+    "text": "「因为樱井君和刹那酱年纪最接近啊」"
+   },
+   {
+    "character": "",
+    "text": "「诶？」"
+   },
+   {
+    "character": "",
+    "text": "「她不是高中生吗？我都22了」"
+   },
+   {
+    "character": "店长",
+    "text": "「不，她20岁哦」"
+   },
+   {
+    "character": "",
+    "text": "「诶」"
+   },
+   {
+    "character": "",
+    "text": "这女孩，跟我只差两岁吗……"
+   },
+   {
+    "character": "",
+    "text": "「因为言行实在太幼稚了，我还以为肯定是高中生……」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_cafe_oko.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「哇——这里有个超级失礼的人」"
+   },
+   {
+    "character": "刹那",
+    "text": "「店长，把这家伙开除了吧」"
+   },
+   {
+    "character": "",
+    "text": "刹那板着脸说出了了不得的话"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_cafe_egao.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「总之，就是这么回事啦？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「今后请多指教哦，文君」"
+   }
+  ]
+ },
+ {
+  "background": "n_cafe.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "（……啊啊……又来了……）"
+   },
+   {
+    "character": "",
+    "text": "自从遇到永远之后，我回想起和刹那在一起的日子越来越多了"
+   },
+   {
+    "character": "",
+    "text": "就在刚才，我还在给她做求职建议"
+   },
+   {
+    "character": "",
+    "text": "我和永远见面，这已经是第七次了"
+   },
+   {
+    "character": "",
+    "text": "她似乎也挺依赖我的"
+   },
+   {
+    "character": "",
+    "text": "这几天里，感觉我们的距离一下拉近了"
+   },
+   {
+    "character": "",
+    "text": "（这是好事吗？）"
+   },
+   {
+    "character": "",
+    "text": "如果永远真的只是长得像刹那，"
+   },
+   {
+    "character": "",
+    "text": "和她完全没有半点关系的女孩的话？"
+   },
+   {
+    "character": "",
+    "text": "我是不是在把永远当成刹那的替代品？"
+   },
+   {
+    "character": "",
+    "text": "（……不行）"
+   },
+   {
+    "character": "",
+    "text": "我大概是有些累了"
+   },
+   {
+    "character": "",
+    "text": "（今天早点睡吧）"
+   },
+   {
+    "character": "",
+    "text": "我就这样离开了咖啡店",
+    "endChapter": "b005"
+   }
+  ]
+ }
+]

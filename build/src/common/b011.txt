@@ -1,0 +1,142 @@
+[
+ {
+  "background": "n_kuro.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "距离永远的告白，已经过去了几个月"
+   }
+  ]
+ },
+ {
+  "background": "n_44.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "季节更替，我居住的城市里樱花也开始绽放"
+   },
+   {
+    "character": "",
+    "text": "我来到了城里数一数二的赏樱胜地"
+   },
+   {
+    "character": "永远",
+    "text": "「你看！樱花好漂亮啊」"
+   },
+   {
+    "character": "永远",
+    "text": "「啊，好像还有小摊呢」"
+   },
+   {
+    "character": "永远",
+    "text": "「秋君，有什么想吃的吗？」"
+   },
+   {
+    "character": "",
+    "text": "身旁传来她雀跃般的声音"
+   },
+   {
+    "character": "",
+    "text": "那天，我接受了她的告白"
+   },
+   {
+    "character": "永远",
+    "text": "「秋君，你在听我说话吗？」"
+   },
+   {
+    "character": "",
+    "text": "「啊，抱歉」"
+   },
+   {
+    "character": "",
+    "text": "她语气里带着些许不高兴，我一慌"
+   },
+   {
+    "character": "",
+    "text": "连忙朝声音的方向转过头去"
+   },
+   {
+    "character": "",
+    "text": "然后，那里……"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_end.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "在染成樱花色的景色中微笑的"
+   },
+   {
+    "character": "",
+    "text": "是永远的身影"
+   },
+   {
+    "character": "永远",
+    "text": "「怎么了，发什么呆呢？」"
+   },
+   {
+    "character": "永远",
+    "text": "「难道是觉得无聊了？」"
+   },
+   {
+    "character": "",
+    "text": "「不是……」"
+   },
+   {
+    "character": "",
+    "text": "「只是觉得好美」"
+   },
+   {
+    "character": "",
+    "text": "还没经过思考，话就自然而然地脱口而出"
+   },
+   {
+    "character": "永远",
+    "text": "「樱花吗？」"
+   },
+   {
+    "character": "",
+    "text": "她用带着期待的眼神望着我"
+   },
+   {
+    "character": "",
+    "text": "「两个都是」"
+   },
+   {
+    "character": "永远",
+    "text": "「啊哈哈，什么啊那是」"
+   },
+   {
+    "character": "",
+    "text": "她有些害羞地笑了"
+   },
+   {
+    "character": "",
+    "text": "眼前这个女孩"
+   },
+   {
+    "character": "",
+    "text": "我发现自己正在渐渐喜欢上永远"
+   },
+   {
+    "character": "",
+    "text": "那虽然是一点令人寂寞的变化"
+   },
+   {
+    "character": "",
+    "text": "但也一定是一种向前的转变"
+   },
+   {
+    "character": "",
+    "text": "所以，我想要让自己现在的这份心情"
+   },
+   {
+    "character": "",
+    "text": "让这片景色，永远不被忘记",
+    "END": "NORMAL END 「与你相恋」"
+   }
+  ]
+ }
+]

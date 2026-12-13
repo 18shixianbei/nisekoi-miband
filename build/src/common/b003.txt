@@ -1,0 +1,801 @@
+[
+ {
+  "background": "n_cafe.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "今天约好在咖啡店给永远做求职建议"
+   },
+   {
+    "character": "店员",
+    "text": "「请随便找空位坐」"
+   },
+   {
+    "character": "",
+    "text": "也没特别留意，我的脚步就朝那个位子走了过去"
+   },
+   {
+    "character": "",
+    "text": "坐下后，我怔怔地望着窗外的景象，等着永远来"
+   },
+   {
+    "character": "",
+    "text": "（约好是约好了……）"
+   },
+   {
+    "character": "",
+    "text": "说不定她不会来"
+   },
+   {
+    "character": "",
+    "text": "不，是肯定不会来吧"
+   },
+   {
+    "character": "",
+    "text": "按常理想，一个昨天才见过的男人说要给求职建议——"
+   },
+   {
+    "character": "",
+    "text": "（确实是多管闲事啊……）"
+   },
+   {
+    "character": "",
+    "text": "「……唉……」"
+   }
+  ]
+ },
+ {
+  "background": "n_kuro.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "「对不起」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_cafe_naki.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "第一次见面时的刹那"
+   },
+   {
+    "character": "",
+    "text": "眼里含着泪，就像被大人训斥的孩子"
+   },
+   {
+    "character": "",
+    "text": "「那个……你就是……想吃白食的那个女孩？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「什么叫吃白食！」"
+   },
+   {
+    "character": "刹那",
+    "text": "「说得那么难听！！」"
+   },
+   {
+    "character": "",
+    "text": "这天，店长不在的店里出了点小麻烦"
+   },
+   {
+    "character": "",
+    "text": "大概高中生吧"
+   },
+   {
+    "character": "",
+    "text": "眼前这个女孩，据说没付钱就想离开店"
+   },
+   {
+    "character": "",
+    "text": "一筹莫展的同事，把判断交给了我——一个打工资历很长的人"
+   },
+   {
+    "character": "",
+    "text": "「钱包呢？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「没带！」"
+   },
+   {
+    "character": "",
+    "text": "「你是什么时候发现没钱包的？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「一开始就知道！」"
+   },
+   {
+    "character": "",
+    "text": "「一开始就知道，还点了午餐套餐？」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_cafe_egao.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「是的！很好吃！」"
+   },
+   {
+    "character": "",
+    "text": "「啊，谢谢」"
+   },
+   {
+    "character": "",
+    "text": "「……不是这个」"
+   },
+   {
+    "character": "",
+    "text": "「吃完之后，你打算怎么付钱？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「吃到吃完为止，我都没想过！」"
+   },
+   {
+    "character": "",
+    "text": "「……这难道不就是吃白食吗？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「……啊！」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_cafe_naki.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「……被设计了……这是诱导讯问啊……」"
+   },
+   {
+    "character": "",
+    "text": "她又一脸悲伤地低下头"
+   },
+   {
+    "character": "",
+    "text": "（这女孩表情变得还真快）"
+   },
+   {
+    "character": "刹那",
+    "text": "「可是，我还在这里」"
+   },
+   {
+    "character": "",
+    "text": "「……嗯？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「我又没逃，所以不算吃白食」"
+   },
+   {
+    "character": "",
+    "text": "「那是强词夺理吧……」"
+   },
+   {
+    "character": "刹那",
+    "text": "「呜呜……」"
+   },
+   {
+    "character": "",
+    "text": "「……算了」"
+   },
+   {
+    "character": "",
+    "text": "「能用手机联系家人吗？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「手机，没带！」"
+   },
+   {
+    "character": "",
+    "text": "「啊，这样……」"
+   },
+   {
+    "character": "",
+    "text": "（麻烦了……）"
+   },
+   {
+    "character": "",
+    "text": "话虽如此，就这样放她回去，我觉得对她也不好"
+   },
+   {
+    "character": "",
+    "text": "「总之，能不能在这张纸上写下住址和名字？」"
+   },
+   {
+    "character": "",
+    "text": "「这样的话，今天就可以先回去了……」"
+   },
+   {
+    "character": "",
+    "text": "虽然下定论可能还太早"
+   },
+   {
+    "character": "",
+    "text": "但我觉得她不是那种随便写个假联系方式蒙混过去的女孩"
+   },
+   {
+    "character": "",
+    "text": "她思索了一会儿，在纸上小小地写下了几个字"
+   },
+   {
+    "character": "",
+    "text": "「刹那……小姐？」"
+   },
+   {
+    "character": "",
+    "text": "除此之外什么都没写"
+   },
+   {
+    "character": "刹那",
+    "text": "「……」"
+   },
+   {
+    "character": "",
+    "text": "（麻烦了……）"
+   },
+   {
+    "character": "",
+    "text": "吃白食的事被家人知道，大概确实不太好受吧"
+   },
+   {
+    "character": "",
+    "text": "或者是，有什么联系不上家人的原因"
+   },
+   {
+    "character": "",
+    "text": "比如说，离家出走之类的"
+   },
+   {
+    "character": "",
+    "text": "（总之，事情变得棘手了）"
+   },
+   {
+    "character": "",
+    "text": "我正一筹莫展时"
+   },
+   {
+    "character": "",
+    "text": "店长恰好在此时回来了"
+   },
+   {
+    "character": "",
+    "text": "我把事情经过告诉了店长，就把接待她的事交了出去"
+   },
+   {
+    "character": "",
+    "text": "这就是我和刹那的相遇"
+   }
+  ]
+ },
+ {
+  "background": "n_kuro.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "「……樱井先生？」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_cafe_aseri.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "回过神，永远正一脸不安地看着我的脸"
+   },
+   {
+    "character": "",
+    "text": "「啊，抱歉」"
+   },
+   {
+    "character": "",
+    "text": "看来我在等永远的时候睡着了"
+   },
+   {
+    "character": "永远",
+    "text": "「是不是工作的疲劳还没消？」"
+   },
+   {
+    "character": "永远",
+    "text": "「你没事吧？」"
+   },
+   {
+    "character": "",
+    "text": "「不，完全没事」"
+   },
+   {
+    "character": "",
+    "text": "「比起那个，今天谢谢你」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_cafe_egao.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「不，我才要谢谢你」"
+   },
+   {
+    "character": "",
+    "text": "「说实话……」"
+   },
+   {
+    "character": "",
+    "text": "「我还以为你今天不会来」"
+   },
+   {
+    "character": "永远",
+    "text": "「为什么呢？」"
+   },
+   {
+    "character": "",
+    "text": "「冷静想想，我算是个挺可疑的人」"
+   },
+   {
+    "character": "永远",
+    "text": "「啊哈哈，确实」"
+   },
+   {
+    "character": "永远",
+    "text": "「可是，我们说好了呀」"
+   },
+   {
+    "character": "永远",
+    "text": "「约定就得好好遵守」"
+   },
+   {
+    "character": "",
+    "text": "她一定是个诚实又坦率的性格吧"
+   },
+   {
+    "character": "",
+    "text": "「那么，我们马上开始吧？」"
+   },
+   {
+    "character": "永远",
+    "text": "「好的，请多指教」"
+   },
+   {
+    "character": "",
+    "text": "永远从包里拿出笔记本，递给我"
+   },
+   {
+    "character": "",
+    "text": "「……真厉害」"
+   },
+   {
+    "character": "",
+    "text": "笔记本上，细心整理了目前正在面试的公司、行业等详细资讯"
+   },
+   {
+    "character": "",
+    "text": "「资料整理得这么清楚」"
+   },
+   {
+    "character": "",
+    "text": "「连对待我这个搭讪男都那么有礼貌，面试肯定也没问题吧……」"
+   },
+   {
+    "character": "永远",
+    "text": "「搭讪男……」"
+   },
+   {
+    "character": "永远",
+    "text": "「呵呵，自己都说出来了」"
+   },
+   {
+    "character": "",
+    "text": "（这样不就没我出场的余地了吗？）"
+   },
+   {
+    "character": "",
+    "text": "我想着至少能帮上一点忙"
+   },
+   {
+    "character": "",
+    "text": "翻着笔记本"
+   },
+   {
+    "character": "",
+    "text": "寿司丸　综合职　已通过三面"
+   },
+   {
+    "character": "",
+    "text": "朝日电气　事务职　已通过二面"
+   },
+   {
+    "character": "",
+    "text": "空文库　营业职　下一场是最终面试"
+   },
+   {
+    "character": "",
+    "text": "紫水堂　综合职　已通过三面"
+   },
+   {
+    "character": "",
+    "text": "另外还预定参加几家公司的说明会"
+   },
+   {
+    "character": "",
+    "text": "「怎么说呢……」"
+   },
+   {
+    "character": "",
+    "text": "「职种也太杂了吧」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_cafe_aseri.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「是、是这样吗？」"
+   },
+   {
+    "character": "",
+    "text": "「这里面，你的第一志愿是哪家？」"
+   },
+   {
+    "character": "永远",
+    "text": "「第一志愿……吗？」"
+   },
+   {
+    "character": "",
+    "text": "永远歪了歪头"
+   },
+   {
+    "character": "永远",
+    "text": "「……」"
+   },
+   {
+    "character": "",
+    "text": "就那样沉默了好一会儿"
+   },
+   {
+    "character": "",
+    "text": "思绪整理不好"
+   },
+   {
+    "character": "",
+    "text": "找不到合适的词"
+   },
+   {
+    "character": "",
+    "text": "我从她身上感觉到了这种气氛"
+   },
+   {
+    "character": "",
+    "text": "（难道说，她求职不顺的原因……）"
+   },
+   {
+    "character": "",
+    "text": "「永远小姐」"
+   },
+   {
+    "character": "",
+    "text": "「你自己想做的事，或者梦想，有吗？」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_cafe_magao.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「……想做的事……」"
+   },
+   {
+    "character": "",
+    "text": "察觉到她眼中的光正在消失，我"
+   },
+   {
+    "character": "",
+    "text": "慌忙补了一句"
+   },
+   {
+    "character": "",
+    "text": "「不用想得太复杂也没关系」"
+   },
+   {
+    "character": "",
+    "text": "「比如小时候想成为什么样的人……」"
+   },
+   {
+    "character": "",
+    "text": "「或者和谁在一起、做什么的时候的自己，你比较喜欢」"
+   },
+   {
+    "character": "",
+    "text": "「聊这些就够了」"
+   },
+   {
+    "character": "",
+    "text": "也许是很老套的话"
+   },
+   {
+    "character": "",
+    "text": "但求职活动的第一步"
+   },
+   {
+    "character": "",
+    "text": "应该是从自己想做什么……也就是自我分析开始的"
+   },
+   {
+    "character": "",
+    "text": "如果不了解自己，要从庞大的职种里"
+   },
+   {
+    "character": "",
+    "text": "找到适合自己的工作，应该是很难的"
+   },
+   {
+    "character": "永远",
+    "text": "「我不知道」"
+   },
+   {
+    "character": "",
+    "text": "「诶？」"
+   },
+   {
+    "character": "永远",
+    "text": "「小时候想成为什么」"
+   },
+   {
+    "character": "永远",
+    "text": "「做什么时候的自己比较喜欢」"
+   },
+   {
+    "character": "永远",
+    "text": "「我……都不太清楚」"
+   },
+   {
+    "character": "",
+    "text": "她平淡地说着，那样子让人心里发疼"
+   },
+   {
+    "character": "",
+    "text": "我想，她也许是「空的」吧"
+   },
+   {
+    "character": "永远",
+    "text": "「因为至今为止，全都是别人替我决定的」"
+   },
+   {
+    "character": "永远",
+    "text": "「我从来没想过」"
+   },
+   {
+    "character": "永远",
+    "text": "「自己想成为什么……之类的」"
+   },
+   {
+    "character": "",
+    "text": "「这样……啊」"
+   },
+   {
+    "character": "永远",
+    "text": "「是的」"
+   },
+   {
+    "character": "永远",
+    "text": "「果然，一直这样下去不好吧？」"
+   },
+   {
+    "character": "",
+    "text": "「嗯……也许吧」"
+   },
+   {
+    "character": "",
+    "text": "公司会在面试里看新人的干劲和热情"
+   },
+   {
+    "character": "",
+    "text": "从这个意义上说，她也许比其他求职学生处境更不利"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_cafe_egao.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「能让我听听樱井先生工作上的事吗？」"
+   },
+   {
+    "character": "",
+    "text": "「我工作上的事？」"
+   },
+   {
+    "character": "永远",
+    "text": "「是的」"
+   },
+   {
+    "character": "永远",
+    "text": "「樱井先生对现在的工作是怎么想的」"
+   },
+   {
+    "character": "永远",
+    "text": "「是怎么选择那家公司的」"
+   },
+   {
+    "character": "永远",
+    "text": "「希望你能告诉我，做参考」"
+   },
+   {
+    "character": "",
+    "text": "「深夜加班」「突然被取消的委托」"
+   },
+   {
+    "character": "",
+    "text": "「返工」「上司的怒吼」"
+   },
+   {
+    "character": "",
+    "text": "一提到工作，我脑子里就接连冒出讨厌的画面"
+   },
+   {
+    "character": "",
+    "text": "（不行不行）"
+   },
+   {
+    "character": "",
+    "text": "给即将步入社会的她留下坏印象可不好"
+   },
+   {
+    "character": "",
+    "text": "我尽量隐藏真心，慎重地选择措辞"
+   },
+   {
+    "character": "",
+    "text": "「你知道雪代社吗？」"
+   },
+   {
+    "character": "永远",
+    "text": "「我知道」"
+   },
+   {
+    "character": "永远",
+    "text": "「是县内挺有名的出版社吧？」"
+   },
+   {
+    "character": "",
+    "text": "「对对」"
+   },
+   {
+    "character": "",
+    "text": "「我就在那里工作」"
+   },
+   {
+    "character": "永远",
+    "text": "「原来是这样啊」"
+   },
+   {
+    "character": "",
+    "text": "「我啊，从小就喜欢看书」"
+   },
+   {
+    "character": "",
+    "text": "「就想着不管什么形式，都想做和书有关的工作」"
+   },
+   {
+    "character": "永远",
+    "text": "「所以才去出版社？」"
+   },
+   {
+    "character": "",
+    "text": "「嗯」"
+   },
+   {
+    "character": "",
+    "text": "「我觉得出版社最大的魅力是」"
+   },
+   {
+    "character": "",
+    "text": "「能见证某个人启程的那一刻……吧」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_cafe_aseri.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "永远露出了一脸问号的表情"
+   },
+   {
+    "character": "",
+    "text": "「把小说或漫画做成书的时候」"
+   },
+   {
+    "character": "",
+    "text": "「会听漫画家或小说家讲很多话」"
+   },
+   {
+    "character": "",
+    "text": "「自己是怀着这样的想法在画作品的」"
+   },
+   {
+    "character": "",
+    "text": "「想把这样的东西呈现给世界」"
+   },
+   {
+    "character": "",
+    "text": "「他们会拼命地讲给我听」"
+   },
+   {
+    "character": "",
+    "text": "「其中也有沉默寡言的人」"
+   },
+   {
+    "character": "",
+    "text": "「但心里都揣着滚烫的东西」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_cafe_magao.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "「就是那样，能听到创作者的想法、梦想」"
+   },
+   {
+    "character": "",
+    "text": "「能一起把那个梦想变成形状，这是我喜欢的地方……」"
+   },
+   {
+    "character": "",
+    "text": "我本来只是想为她说些漂亮话"
+   },
+   {
+    "character": "",
+    "text": "但我向永远解释的内容"
+   },
+   {
+    "character": "",
+    "text": "全都是毫无虚假、我自己对工作感受到的魅力"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_cafe_egao.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "「抱歉，明明在出版社工作，讲得却没什么条理」"
+   },
+   {
+    "character": "永远",
+    "text": "「……不」"
+   },
+   {
+    "character": "永远",
+    "text": "「我觉得非常棒」"
+   },
+   {
+    "character": "",
+    "text": "听完我说话的永远，轻声嘟囔了一句"
+   },
+   {
+    "character": "永远",
+    "text": "「我也能找到吗」"
+   },
+   {
+    "character": "永远",
+    "text": "「自己想做的事、想成为的样子……」",
+    "endChapter": "b004"
+   }
+  ]
+ }
+]

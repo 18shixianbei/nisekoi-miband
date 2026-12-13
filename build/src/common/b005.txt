@@ -1,0 +1,1120 @@
+[
+ {
+  "background": "n_setuna_house_hutu.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "进屋之后，刹那一直显得坐立不安"
+   },
+   {
+    "character": "",
+    "text": "在客厅里一屁股坐下后"
+   },
+   {
+    "character": "",
+    "text": "东张西望地四处打量"
+   },
+   {
+    "character": "",
+    "text": "（就算是刹那，进异性房间也还是会紧张吧……）"
+   },
+   {
+    "character": "刹那",
+    "text": "「……没有」"
+   },
+   {
+    "character": "",
+    "text": "「什么没有？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「色情书，哪儿都找不到」"
+   },
+   {
+    "character": "",
+    "text": "「……」"
+   },
+   {
+    "character": "",
+    "text": "好不容易开口，说出来的就是这个"
+   },
+   {
+    "character": "",
+    "text": "看来刹那到头来还是那个刹那"
+   },
+   {
+    "character": "",
+    "text": "「我没那种东西」"
+   },
+   {
+    "character": "",
+    "text": "现在都电子化了嘛"
+   },
+   {
+    "character": "",
+    "text": "……还是别说出口吧"
+   },
+   {
+    "character": "刹那",
+    "text": "「一本都没有！？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「……难以置信」"
+   },
+   {
+    "character": "",
+    "text": "「你是抱着什么期待来的啊」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_tere.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「诶嘿嘿」"
+   },
+   {
+    "character": "",
+    "text": "叫她来我房间，这天是第一次"
+   },
+   {
+    "character": "",
+    "text": "大概是因为期待和紧张，我完全不记得当时说了什么"
+   },
+   {
+    "character": "刹那",
+    "text": "「和文君认识，大概也有一年了吧？」"
+   },
+   {
+    "character": "",
+    "text": "「是啊」"
+   },
+   {
+    "character": "",
+    "text": "现在回想起来"
+   },
+   {
+    "character": "",
+    "text": "也许从那时起，她就在我看不见的地方烦恼着"
+   },
+   {
+    "character": "刹那",
+    "text": "「文君变了呢——」"
+   },
+   {
+    "character": "",
+    "text": "「是吗？」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_oko.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「是啊」"
+   },
+   {
+    "character": "",
+    "text": "当时我才开始工作不到几个月"
+   },
+   {
+    "character": "刹那",
+    "text": "「都不太陪我玩了」"
+   },
+   {
+    "character": "",
+    "text": "要保证和刹那在一起的时间变得困难了"
+   },
+   {
+    "character": "",
+    "text": "她则依旧在咖啡店打工"
+   },
+   {
+    "character": "",
+    "text": "「抱歉……」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_tere.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「啊，不是那样的」"
+   },
+   {
+    "character": "刹那",
+    "text": "「我没生气没生气没生气」"
+   },
+   {
+    "character": "",
+    "text": "（……多了一个「没」）"
+   },
+   {
+    "character": "刹那",
+    "text": "「看到文君开心地聊出版的工作，我自己也会高兴啊」"
+   },
+   {
+    "character": "刹那",
+    "text": "「是往好的方向变了呢」"
+   },
+   {
+    "character": "刹那",
+    "text": "「你不是一直说，那是你想做的工作吗」"
+   },
+   {
+    "character": "",
+    "text": "一开始全是得记的东西"
+   },
+   {
+    "character": "",
+    "text": "也常被骂，很辛苦"
+   },
+   {
+    "character": "",
+    "text": "「刹那倒是没变呢」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_hutu.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「是吗？」"
+   },
+   {
+    "character": "",
+    "text": "「是啊」"
+   },
+   {
+    "character": "",
+    "text": "「不管做什么，都像小孩一样眼睛发亮」"
+   },
+   {
+    "character": "",
+    "text": "「看了四五次的电影，反应还像第一次看一样……」"
+   },
+   {
+    "character": "刹那",
+    "text": "「哎呀，哪有那么夸张……」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_oko.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「嗯嗯？你在损我吗？」"
+   },
+   {
+    "character": "",
+    "text": "刹那不会把理所当然的事当成理所当然"
+   },
+   {
+    "character": "",
+    "text": "她是那种能全力以赴享受每一天的女孩"
+   },
+   {
+    "character": "",
+    "text": "正是她这份积极，改变了我的想法"
+   },
+   {
+    "character": "",
+    "text": "就算遇到难事"
+   },
+   {
+    "character": "",
+    "text": "我也能觉得自己过着刺激而充实的日子"
+   },
+   {
+    "character": "",
+    "text": "「刹那，你打算以后也一直做现在这份打工吗？」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_hutu.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「嗯——怎么说呢」"
+   },
+   {
+    "character": "刹那",
+    "text": "「现在公寓的房租，基本都是家里在付」"
+   },
+   {
+    "character": "刹那",
+    "text": "「你看，我们打工工资低嘛，不够用」"
+   },
+   {
+    "character": "",
+    "text": "「喂」"
+   },
+   {
+    "character": "刹那",
+    "text": "「啊哈哈」"
+   },
+   {
+    "character": "刹那",
+    "text": "「……总不能一直给家里添麻烦啊……」"
+   },
+   {
+    "character": "刹那",
+    "text": "「得好好就职，独立才行呢……」"
+   },
+   {
+    "character": "",
+    "text": "「这样啊……」"
+   },
+   {
+    "character": "",
+    "text": "「那个……如果刹那愿意的话」"
+   },
+   {
+    "character": "",
+    "text": "「我们也才交往一年」"
+   },
+   {
+    "character": "",
+    "text": "「刚开始工作，你可能会觉得太急」"
+   },
+   {
+    "character": "刹那",
+    "text": "「嗯？」"
+   },
+   {
+    "character": "",
+    "text": "等就职、开始赚钱之后"
+   },
+   {
+    "character": "",
+    "text": "我打算告诉她"
+   },
+   {
+    "character": "",
+    "text": "「要不要，在这里一起住？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「……」"
+   },
+   {
+    "character": "",
+    "text": "她不太愿意谈自己的过去和家里的事"
+   },
+   {
+    "character": "",
+    "text": "我也一直尽量不去触碰"
+   },
+   {
+    "character": "",
+    "text": "但我相信总有一天她会说的"
+   },
+   {
+    "character": "",
+    "text": "希望在今后的相处中"
+   },
+   {
+    "character": "",
+    "text": "哪怕一点一点，也能把她的负担一起扛起来"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_huan.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「真的…没问题吗？」"
+   },
+   {
+    "character": "",
+    "text": "「诶？」"
+   },
+   {
+    "character": "",
+    "text": "刹那露出不安的表情"
+   },
+   {
+    "character": "刹那",
+    "text": "「我可能不是文君想象的那种女孩哦？」"
+   },
+   {
+    "character": "",
+    "text": "「那也就是说……」"
+   },
+   {
+    "character": "",
+    "text": "「其实你会做饭」"
+   },
+   {
+    "character": "",
+    "text": "「而且很有礼貌之类的？」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_oko.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「文君好过分！」"
+   },
+   {
+    "character": "刹那",
+    "text": "「你居然觉得我做饭难吃又不懂礼貌！！」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_huan.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「……对文君啊」"
+   },
+   {
+    "character": "刹那",
+    "text": "「我可能也在说谎」"
+   },
+   {
+    "character": "刹那",
+    "text": "「可能做了很多很过分、很坏的事哦？」"
+   },
+   {
+    "character": "",
+    "text": "「比如吃白食之类的？」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_oko.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「禁止打岔」"
+   },
+   {
+    "character": "",
+    "text": "「抱歉抱歉」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_huan.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "「嗯——，不过……」"
+   },
+   {
+    "character": "",
+    "text": "「那样也没关系吧」"
+   },
+   {
+    "character": "",
+    "text": "被问到理由我会很为难"
+   },
+   {
+    "character": "",
+    "text": "可是坏的地方、狡猾的地方"
+   },
+   {
+    "character": "",
+    "text": "如果这些也都是刹那的一部分"
+   },
+   {
+    "character": "",
+    "text": "那我觉得，那样也没关系"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_house_tere.png",
+  "dialogues": [
+   {
+    "character": "刹那",
+    "text": "「这样啊……」"
+   },
+   {
+    "character": "刹那",
+    "text": "「文君就是那么想跟我同居是吧？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「真拿你没办法呀，真是的——」"
+   },
+   {
+    "character": "",
+    "text": "光是能看到刹那害羞的笑"
+   },
+   {
+    "character": "",
+    "text": "我就觉得鼓足勇气提出来是对的"
+   },
+   {
+    "character": "刹那",
+    "text": "「那么，就当今天是同居纪念日」"
+   },
+   {
+    "character": "刹那",
+    "text": "「要不要一起洗澡？」"
+   },
+   {
+    "character": "",
+    "text": "「什！？」"
+   },
+   {
+    "character": "",
+    "text": "看到我因为意想不到的提议而慌乱"
+   },
+   {
+    "character": "",
+    "text": "刹那像小孩一样恶作剧地笑了"
+   },
+   {
+    "character": "刹那",
+    "text": "「呵呵呵，终于赢了一次」"
+   },
+   {
+    "character": "",
+    "text": "「到底在比什么啊」"
+   }
+  ]
+ },
+ {
+  "background": "n_kuro.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "「真是的……」"
+   }
+  ]
+ },
+ {
+  "background": "n_house.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "「嗯嗯……」"
+   },
+   {
+    "character": "",
+    "text": "「咦？刹那？」"
+   },
+   {
+    "character": "",
+    "text": "「……」"
+   },
+   {
+    "character": "",
+    "text": "「啊啊……是梦啊」"
+   },
+   {
+    "character": "",
+    "text": "看来我没关灯就在床上睡着了"
+   },
+   {
+    "character": "",
+    "text": "我摸索着找出手机，确认时间"
+   },
+   {
+    "character": "",
+    "text": "「24点……都这么晚了」"
+   },
+   {
+    "character": "",
+    "text": "（咦，刚才好像门铃响了？）"
+   },
+   {
+    "character": "",
+    "text": "（……这种时间来客人？）"
+   },
+   {
+    "character": "",
+    "text": "（是梦和现实混在一起了吗）"
+   }
+  ]
+ },
+ {
+  "background": "n_kuro.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "我睡眼惺忪地打开了门"
+   },
+   {
+    "character": "",
+    "text": "「……诶？」"
+   },
+   {
+    "character": "",
+    "text": "结果那里站着"
+   },
+   {
+    "character": "",
+    "text": "一位意想不到的来客"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_hutuu.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「……」"
+   },
+   {
+    "character": "",
+    "text": "「……那个……」"
+   },
+   {
+    "character": "",
+    "text": "「要喝点什么吗？」"
+   },
+   {
+    "character": "永远",
+    "text": "「不，不用麻烦了」"
+   },
+   {
+    "character": "",
+    "text": "永远坐在我的房间里"
+   },
+   {
+    "character": "",
+    "text": "她一脸不安地望着我"
+   },
+   {
+    "character": "",
+    "text": "端端正正地跪坐着"
+   },
+   {
+    "character": "",
+    "text": "那个姿态和刚才梦里的内容对比起来"
+   },
+   {
+    "character": "",
+    "text": "和刹那的差别就变得更加鲜明"
+   },
+   {
+    "character": "",
+    "text": "「腿放随意点也没关系哦？」"
+   },
+   {
+    "character": "永远",
+    "text": "「谢谢您费心」"
+   },
+   {
+    "character": "永远",
+    "text": "「不过，这个姿势比较轻松」"
+   },
+   {
+    "character": "",
+    "text": "「……这样啊」"
+   },
+   {
+    "character": "永远",
+    "text": "「那个……」"
+   },
+   {
+    "character": "永远",
+    "text": "「我还是回去比较好」"
+   },
+   {
+    "character": "",
+    "text": "「不，这种时间总不能让你一个人待着」"
+   },
+   {
+    "character": "",
+    "text": "「而且……你没地方住吧？」"
+   },
+   {
+    "character": "永远",
+    "text": "「话是……这么说没错」"
+   },
+   {
+    "character": "",
+    "text": "据永远说"
+   },
+   {
+    "character": "",
+    "text": "今天有一家大企业的二面"
+   },
+   {
+    "character": "",
+    "text": "她在那里被面试官看上，被拉着喝酒喝到23点"
+   },
+   {
+    "character": "",
+    "text": "慌忙赶去预约好的商务酒店"
+   },
+   {
+    "character": "",
+    "text": "却因为什么差错没能订到房间"
+   },
+   {
+    "character": "",
+    "text": "错过了末班车，正一筹莫展地走着时"
+   },
+   {
+    "character": "",
+    "text": "偶然走到了这栋公寓"
+   },
+   {
+    "character": "",
+    "text": "（为什么永远会知道我住的公寓在哪？）"
+   },
+   {
+    "character": "",
+    "text": "（连房间号都知道）"
+   },
+   {
+    "character": "",
+    "text": "（是问了谁吗？）"
+   },
+   {
+    "character": "",
+    "text": "（还是说，她果然是……）"
+   },
+   {
+    "character": "永远",
+    "text": "「对不起，我还是回去」"
+   },
+   {
+    "character": "",
+    "text": "看到我一脸为难，永远想要站起来"
+   },
+   {
+    "character": "",
+    "text": "「抱歉，我不是为难」"
+   },
+   {
+    "character": "",
+    "text": "「只是在想点事情」"
+   },
+   {
+    "character": "永远",
+    "text": "「是……这样吗？」"
+   },
+   {
+    "character": "",
+    "text": "「嗯，总之，你可以再放松一点」"
+   },
+   {
+    "character": "永远",
+    "text": "「谢谢您」"
+   },
+   {
+    "character": "永远",
+    "text": "「不过，那个……可能有点难」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_tere.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「到男性的房间里来，这还是第一次」"
+   },
+   {
+    "character": "",
+    "text": "……居然是这样"
+   },
+   {
+    "character": "",
+    "text": "我放松下来的心情一下被吹飞了"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_hutuu.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「说起来……」"
+   },
+   {
+    "character": "永远",
+    "text": "「樱井先生是因为工作才来这边的吗？」"
+   },
+   {
+    "character": "",
+    "text": "永远为了改变尴尬的气氛，主动搭话"
+   },
+   {
+    "character": "",
+    "text": "「不，我从小就住在这附近」"
+   },
+   {
+    "character": "",
+    "text": "「现在一个人住，不过老家特别近」"
+   },
+   {
+    "character": "",
+    "text": "「偶尔父母还会过来看看」"
+   },
+   {
+    "character": "",
+    "text": "永远嗯嗯地点着头"
+   },
+   {
+    "character": "",
+    "text": "「永远小姐呢？」"
+   },
+   {
+    "character": "永远",
+    "text": "「我也是县内的」"
+   },
+   {
+    "character": "永远",
+    "text": "「从这儿坐电车大概30分钟……吧？」"
+   },
+   {
+    "character": "",
+    "text": "「哦，对了」"
+   },
+   {
+    "character": "",
+    "text": "「永远小姐，你有兄弟姐妹吗？」"
+   },
+   {
+    "character": "永远",
+    "text": "「有哦，一个妹妹」"
+   },
+   {
+    "character": "永远",
+    "text": "「我因为找工作照顾不了她，现在寄住在亲戚家」"
+   },
+   {
+    "character": "永远",
+    "text": "「说是寄住……其实她已经19岁了」"
+   },
+   {
+    "character": "",
+    "text": "「妹妹……」"
+   },
+   {
+    "character": "",
+    "text": "听到我的喃喃自语，她补充道"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_huan.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「我父母，已经不在了」"
+   },
+   {
+    "character": "永远",
+    "text": "「父亲是在我很小的时候」"
+   },
+   {
+    "character": "永远",
+    "text": "「母亲是大约两年前，因病」"
+   },
+   {
+    "character": "",
+    "text": "「这样……啊」"
+   },
+   {
+    "character": "",
+    "text": "永远开始讲起自己的心事"
+   },
+   {
+    "character": "",
+    "text": "我决定默默听她说"
+   },
+   {
+    "character": "",
+    "text": "我觉得她希望我这样"
+   },
+   {
+    "character": "永远",
+    "text": "「母亲是个非常热心教育的人」"
+   },
+   {
+    "character": "永远",
+    "text": "「明明父亲走后家里没什么钱」"
+   },
+   {
+    "character": "永远",
+    "text": "「还是让我学了很多东西」"
+   },
+   {
+    "character": "永远",
+    "text": "「我也拼命想回应母亲的期待」"
+   },
+   {
+    "character": "永远",
+    "text": "「我吃母亲做的东西」"
+   },
+   {
+    "character": "永远",
+    "text": "「上母亲推荐的学校」"
+   },
+   {
+    "character": "永远",
+    "text": "「只和母亲认可的人来往」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_tere.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「母亲对我很严格」"
+   },
+   {
+    "character": "永远",
+    "text": "「但相反地，对妹妹却很放任」"
+   },
+   {
+    "character": "永远",
+    "text": "「从妹妹的角度看，那样似乎很轻松」"
+   },
+   {
+    "character": "永远",
+    "text": "「妹妹好像很在意，觉得自己把一切都推给了我」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_huan.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「可当时的我，完全没有辛苦或者讨厌的感觉」"
+   },
+   {
+    "character": "永远",
+    "text": "「因为那是理所当然的」"
+   },
+   {
+    "character": "永远",
+    "text": "「我的一切，都是母亲塑造的」"
+   },
+   {
+    "character": "永远",
+    "text": "「可是，那位母亲去世了……」"
+   },
+   {
+    "character": "永远",
+    "text": "「我才终于发现」"
+   },
+   {
+    "character": "永远",
+    "text": "「自己身上什么都没剩下」"
+   },
+   {
+    "character": "",
+    "text": "「……」"
+   },
+   {
+    "character": "永远",
+    "text": "「……啊」"
+   },
+   {
+    "character": "永远",
+    "text": "「……对不起」"
+   },
+   {
+    "character": "永远",
+    "text": "「我说了这么沉重的话……」"
+   },
+   {
+    "character": "",
+    "text": "看着她消沉的样子"
+   },
+   {
+    "character": "",
+    "text": "我想起了自己在工作辛苦、想要逃开时"
+   },
+   {
+    "character": "",
+    "text": "那些支撑着我的人的脸"
+   },
+   {
+    "character": "",
+    "text": "「永远小姐……」"
+   },
+   {
+    "character": "",
+    "text": "「你很喜欢你母亲吧」"
+   },
+   {
+    "character": "永远",
+    "text": "「诶？」"
+   },
+   {
+    "character": "",
+    "text": "永远一脸吃惊地望着我"
+   },
+   {
+    "character": "",
+    "text": "「如果不喜欢的话，是没法那么拼命的」"
+   },
+   {
+    "character": "",
+    "text": "「你是一直在全力以赴地做自己喜欢的事」"
+   },
+   {
+    "character": "",
+    "text": "「我觉得那些东西，好好地留在你身上了」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_tere.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「这样啊……」"
+   },
+   {
+    "character": "永远",
+    "text": "「也许是那样」"
+   },
+   {
+    "character": "",
+    "text": "过去的时间不会回来"
+   },
+   {
+    "character": "",
+    "text": "所以我不想让她觉得，至今为止的一切都是白费"
+   },
+   {
+    "character": "",
+    "text": "就像我遇到刹那之后改变了一样"
+   },
+   {
+    "character": "",
+    "text": "希望我的话，能成为改变她想法的契机"
+   },
+   {
+    "character": "",
+    "text": "「所以啊」"
+   },
+   {
+    "character": "",
+    "text": "「如果能找到新的喜欢的事」"
+   },
+   {
+    "character": "",
+    "text": "「我想你一定又能拼起来的」"
+   },
+   {
+    "character": "",
+    "text": "听完我这句话，她的表情"
+   },
+   {
+    "character": "",
+    "text": "我觉得稍微柔和了一些"
+   },
+   {
+    "character": "永远",
+    "text": "「……真不可思议」"
+   },
+   {
+    "character": "永远",
+    "text": "「被樱井先生这么说，就觉得好像能努力了」"
+   },
+   {
+    "character": "",
+    "text": "「这样啊……」"
+   },
+   {
+    "character": "",
+    "text": "「啊，还有」"
+   },
+   {
+    "character": "",
+    "text": "「老实说我很高兴」"
+   },
+   {
+    "character": "永远",
+    "text": "「高兴……吗？」"
+   },
+   {
+    "character": "",
+    "text": "「嗯」"
+   },
+   {
+    "character": "",
+    "text": "「能多了解永远小姐一些」"
+   },
+   {
+    "character": "",
+    "text": "「了解对方之后啊，就好像那个人的人生也成了自己的一部分」"
+   },
+   {
+    "character": "",
+    "text": "「有种一起活着的感觉」"
+   },
+   {
+    "character": "",
+    "text": "「……她」"
+   },
+   {
+    "character": "",
+    "text": "「刹那不太愿意说自己的事」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_oko.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「……哦——」"
+   },
+   {
+    "character": "永远",
+    "text": "「让我把进房间，却聊起别的女孩的往事」"
+   },
+   {
+    "character": "永远",
+    "text": "「真是差劲」"
+   },
+   {
+    "character": "",
+    "text": "「唔……」"
+   },
+   {
+    "character": "",
+    "text": "确实……"
+   },
+   {
+    "character": "",
+    "text": "这么说来，是挺失礼的"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_tere.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「啊哈哈，开玩笑的」"
+   },
+   {
+    "character": "永远",
+    "text": "「……谢谢您」"
+   },
+   {
+    "character": "永远",
+    "text": "「愿意听我说」",
+    "endChapter": "b010"
+   }
+  ]
+ }
+]

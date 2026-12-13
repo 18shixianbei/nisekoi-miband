@@ -1,0 +1,12 @@
+{
+  "name": "com.18sxb.nisekoi",
+  "version": "1.0.0",
+  "description": "Nisekoi 手环移植（TyranoScript 剧情移植）",
+  "engines": {
+    "node": ">=8.10"
+  },
+  "scripts": {
+    "build": "aiot build",
+    "release": "aiot release"
+  }
+}

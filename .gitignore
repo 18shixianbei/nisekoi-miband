@@ -1,0 +1,20 @@
+# 签名私钥：绝对不入库（泄漏后可被伪造签名）
+sign/
+*.pem
+
+# 构建产物
+dist/
+build/build/
+node_modules/
+.temp_*
+
+# 原始游戏素材（245M，版权归原作者，不入库）
+源文件/
+
+# 转译中间产物
+out/
+i18n_work/
+
+# 系统/临时
+*.log
+.DS_Store

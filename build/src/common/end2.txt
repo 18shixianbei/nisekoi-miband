@@ -1,0 +1,254 @@
+[
+ {
+  "background": "n_haikei2.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "没有什么特别的契机"
+   },
+   {
+    "character": "",
+    "text": "从打工的地方回家的途中"
+   },
+   {
+    "character": "",
+    "text": "怔怔地望着橱窗里映出的自己"
+   },
+   {
+    "character": "",
+    "text": "今天，是自己还能做自己的最后一天——"
+   },
+   {
+    "character": "",
+    "text": "我本能地，领悟到了"
+   },
+   {
+    "character": "",
+    "text": "我并不震惊"
+   },
+   {
+    "character": "",
+    "text": "因为我早就知道这一天迟早会来"
+   },
+   {
+    "character": "",
+    "text": "可即便如此，一想到剩下的时间"
+   },
+   {
+    "character": "",
+    "text": "就按捺不住焦躁"
+   },
+   {
+    "character": "",
+    "text": "我想最后再见他一面"
+   },
+   {
+    "character": "",
+    "text": "（早知道这样，带着手机就好了）"
+   }
+  ]
+ },
+ {
+  "background": "n_kuro.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "怀着这点小小的后悔，我只是拼命地跑"
+   },
+   {
+    "character": "",
+    "text": "跑到公寓附近的公园时，已经喘得厉害"
+   },
+   {
+    "character": "",
+    "text": "明明是冬天，额头却不停冒汗"
+   },
+   {
+    "character": "",
+    "text": "也不管旁人眼光，冲进电话亭"
+   },
+   {
+    "character": "",
+    "text": "用发抖的手，按下他手机的号码"
+   },
+   {
+    "character": "他",
+    "text": "「……喂？」"
+   },
+   {
+    "character": "",
+    "text": "他的声音里混着焦躁和疑惑"
+   },
+   {
+    "character": "",
+    "text": "「……那个……我……」"
+   },
+   {
+    "character": "他",
+    "text": "「……刹那？」"
+   },
+   {
+    "character": "",
+    "text": "大概是听到他的声音就安心了"
+   },
+   {
+    "character": "",
+    "text": "我再也没能说下去"
+   },
+   {
+    "character": "他",
+    "text": "「真稀奇啊，你居然会打电话来」"
+   },
+   {
+    "character": "他",
+    "text": "「怎么了？」"
+   },
+   {
+    "character": "他",
+    "text": "「话说抱歉，我现在有点忙……」"
+   },
+   {
+    "character": "",
+    "text": "出差去了外地的他"
+   },
+   {
+    "character": "",
+    "text": "大概是因为工作忙，说话声音有点冲"
+   },
+   {
+    "character": "",
+    "text": "可即便如此，光是听到声音我就高兴了"
+   },
+   {
+    "character": "",
+    "text": "（至少最后……）"
+   },
+   {
+    "character": "",
+    "text": "任性一次，会被原谅吗？"
+   },
+   {
+    "character": "",
+    "text": "「现在……能见一面吗？」"
+   },
+   {
+    "character": "他",
+    "text": "「诶……？」"
+   },
+   {
+    "character": "他",
+    "text": "「现在？」"
+   },
+   {
+    "character": "",
+    "text": "听得见他惊讶的声音"
+   },
+   {
+    "character": "他",
+    "text": "「嗯——……突然这么说啊」"
+   },
+   {
+    "character": "他",
+    "text": "「你看，我现在工作出差在外吧？」"
+   },
+   {
+    "character": "他",
+    "text": "「就算马上回去，也要两三个小时……」"
+   },
+   {
+    "character": "他",
+    "text": "「明天不行吗？」"
+   },
+   {
+    "character": "",
+    "text": "「……明天……」"
+   }
+  ]
+ },
+ {
+  "background": "n_setuna_end.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "对今天的我来说虽是最后一天"
+   },
+   {
+    "character": "刹那",
+    "text": "「啊，你今天打工吧？」"
+   },
+   {
+    "character": "刹那",
+    "text": "「……不，明天也没关系」"
+   },
+   {
+    "character": "",
+    "text": "对他而言只是再平常不过的一天"
+   },
+   {
+    "character": "",
+    "text": "那让我有点寂寞"
+   },
+   {
+    "character": "刹那",
+    "text": "「突然打给你，抱歉？工作加油」"
+   },
+   {
+    "character": "",
+    "text": "我不想在最后给他添麻烦"
+   },
+   {
+    "character": "刹那",
+    "text": "「那再见了……拜拜」"
+   },
+   {
+    "character": "",
+    "text": "还没等他回答，我就挂断了电话"
+   },
+   {
+    "character": "",
+    "text": "回家之后整理好行李，就离开这座城市吧"
+   },
+   {
+    "character": "",
+    "text": "和他的回忆也全都处理掉吧"
+   },
+   {
+    "character": "",
+    "text": "为了让明天的我，不会察觉到他的存在"
+   },
+   {
+    "character": "",
+    "text": "为了让明天的我，不会爱上他"
+   },
+   {
+    "character": "刹那",
+    "text": "「我自己都觉得，真是个过分的人啊……」"
+   },
+   {
+    "character": "",
+    "text": "没有告诉他真相，真是太好了"
+   },
+   {
+    "character": "",
+    "text": "因为一旦说出口，我一定会哭得更厉害"
+   },
+   {
+    "character": "刹那",
+    "text": "「最喜欢你了……」"
+   },
+   {
+    "character": "",
+    "text": "一边回想着和再也不能相见"
+   },
+   {
+    "character": "",
+    "text": "最喜欢的人一起度过的日子"
+   },
+   {
+    "character": "",
+    "text": "一边久久地握着听筒",
+    "END": "TRUE END 「爱上了你的虚假」"
+   }
+  ]
+ }
+]

@@ -1,0 +1,851 @@
+[
+ {
+  "background": "n_haikei2.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "和永远相遇、开始给她求职建议之后，快两个月过去了"
+   },
+   {
+    "character": "",
+    "text": "她约我出来，我一个人走在车站附近的街上"
+   },
+   {
+    "character": "",
+    "text": "永远前几天好像拿到了一个小公司事务职的内定"
+   },
+   {
+    "character": "",
+    "text": "但那是不是自己真正想做的，就这样就职到底好不好"
+   },
+   {
+    "character": "",
+    "text": "她似乎还没法下决心"
+   },
+   {
+    "character": "",
+    "text": "能帮上她的忙，我由衷地高兴"
+   },
+   {
+    "character": "",
+    "text": "（一定是这种感觉吧……）"
+   },
+   {
+    "character": "",
+    "text": "和永远在一起时，感觉能回到刚工作时的自己"
+   },
+   {
+    "character": "",
+    "text": "那让我觉得有些舒服"
+   },
+   {
+    "character": "",
+    "text": "「樱井先生，这边哦」"
+   },
+   {
+    "character": "",
+    "text": "永远朝我挥手走近"
+   },
+   {
+    "character": "",
+    "text": "那副样子，和第一次见面时简直判若两人"
+   },
+   {
+    "character": "",
+    "text": "（看来她相当信任我了）"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_soto_egao.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "我们两人并肩走了起来"
+   },
+   {
+    "character": "",
+    "text": "「求职顺利吗？」"
+   },
+   {
+    "character": "永远",
+    "text": "「是的，托樱井先生的福」"
+   },
+   {
+    "character": "",
+    "text": "「我什么都没做啊」"
+   },
+   {
+    "character": "永远",
+    "text": "「哪有那种事」"
+   },
+   {
+    "character": "永远",
+    "text": "「我之前也说过」"
+   },
+   {
+    "character": "永远",
+    "text": "「我身边没有能商量就职的人」"
+   },
+   {
+    "character": "永远",
+    "text": "「所以真的帮了大忙」"
+   },
+   {
+    "character": "",
+    "text": "「这样啊……」"
+   },
+   {
+    "character": "永远",
+    "text": "「是」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_soto_huan.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「……」"
+   },
+   {
+    "character": "",
+    "text": "她突然叫我出来的理由，我一直没能问出口"
+   },
+   {
+    "character": "",
+    "text": "因为我觉得，一旦问出口，有什么东西就会大大改变"
+   },
+   {
+    "character": "",
+    "text": "哪怕那也许正是我自己想知道的事"
+   },
+   {
+    "character": "",
+    "text": "可不可思议地，我就是提不起主动开口的念头"
+   }
+  ]
+ },
+ {
+  "background": "n_daki.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "走到人少的巷子里时"
+   },
+   {
+    "character": "",
+    "text": "永远轻轻打了个寒颤"
+   },
+   {
+    "character": "永远",
+    "text": "「有点变冷了呢……」"
+   },
+   {
+    "character": "",
+    "text": "「是啊」"
+   },
+   {
+    "character": "",
+    "text": "她把手里拿着的大衣披上，然后转向我"
+   },
+   {
+    "character": "",
+    "text": "接着就那样……"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_daki.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "扑进了我的怀里"
+   },
+   {
+    "character": "",
+    "text": "「……诶」"
+   },
+   {
+    "character": "",
+    "text": "人肌肤的温暖传遍全身"
+   },
+   {
+    "character": "永远",
+    "text": "「……」"
+   },
+   {
+    "character": "",
+    "text": "她默不作声，把脸埋在我的胸口"
+   },
+   {
+    "character": "",
+    "text": "不知这样过了多久"
+   },
+   {
+    "character": "",
+    "text": "一段沉默之后"
+   },
+   {
+    "character": "",
+    "text": "永远缓缓开口"
+   },
+   {
+    "character": "永远",
+    "text": "「有件事，我必须告诉樱井先生」"
+   },
+   {
+    "character": "永远",
+    "text": "「我……」"
+   },
+   {
+    "character": "永远",
+    "text": "「从大二冬天开始，我休学了整整一年」"
+   },
+   {
+    "character": "",
+    "text": "「那是……」"
+   },
+   {
+    "character": "永远",
+    "text": "「是的，就在母亲去世后不久」"
+   },
+   {
+    "character": "永远",
+    "text": "「好像提交了休学申请，但我完全没有印象」"
+   },
+   {
+    "character": "",
+    "text": "「没有印象是什么意思？」"
+   },
+   {
+    "character": "永远",
+    "text": "「母亲去世后那一年的自己做过什么，我想不起来」"
+   },
+   {
+    "character": "永远",
+    "text": "「想了些什么」"
+   },
+   {
+    "character": "永远",
+    "text": "「在哪里度过」"
+   },
+   {
+    "character": "永远",
+    "text": "「有关那时候的记忆，我一点都没有」"
+   },
+   {
+    "character": "",
+    "text": "「你是说失忆？」"
+   },
+   {
+    "character": "永远",
+    "text": "「是的」"
+   },
+   {
+    "character": "永远",
+    "text": "「原因应该是失去母亲的打击……」"
+   },
+   {
+    "character": "",
+    "text": "没有记忆的、空白的一年"
+   },
+   {
+    "character": "",
+    "text": "那段时间意味着什么……"
+   },
+   {
+    "character": "永远",
+    "text": "「母亲曾是我的全部」"
+   },
+   {
+    "character": "永远",
+    "text": "「母亲一走，我的心大概就坏掉了」"
+   },
+   {
+    "character": "永远",
+    "text": "「连饭都完全咽不下去了」"
+   },
+   {
+    "character": "永远",
+    "text": "「我的意识，就在那里彻底中断了」"
+   },
+   {
+    "character": "永远",
+    "text": "「就在我觉得再这样下去不行的时候」"
+   },
+   {
+    "character": "永远",
+    "text": "「我总觉得，有「某个人」对我搭了话」"
+   },
+   {
+    "character": "永远",
+    "text": "「说，没事的……」"
+   },
+   {
+    "character": "永远",
+    "text": "「「她」代替已经垮掉的我，拼命地替我活着」"
+   },
+   {
+    "character": "永远",
+    "text": "「寄宿在消沉的我身上的，另一个自己」"
+   },
+   {
+    "character": "永远",
+    "text": "「我想，那就是刹那小姐」"
+   },
+   {
+    "character": "",
+    "text": "「这样啊……所以……」"
+   },
+   {
+    "character": "",
+    "text": "永远才会知道我住的公寓"
+   },
+   {
+    "character": "",
+    "text": "大概是作为刹那生活时的记忆还残留了一点点吧"
+   },
+   {
+    "character": "永远",
+    "text": "「一直瞒着您，对不起……」"
+   },
+   {
+    "character": "永远",
+    "text": "「可是，我很害怕」"
+   },
+   {
+    "character": "永远",
+    "text": "「害怕我不认识的人，却认识我」"
+   },
+   {
+    "character": "永远",
+    "text": "「那个人是好人吗，和我有过什么样的关系」"
+   },
+   {
+    "character": "永远",
+    "text": "「因为我完全不知道……」"
+   },
+   {
+    "character": "",
+    "text": "因为事故或强烈的打击而失去记忆"
+   },
+   {
+    "character": "",
+    "text": "结果变得像另一个人"
+   },
+   {
+    "character": "",
+    "text": "这种情节在电视剧和漫画里听过"
+   },
+   {
+    "character": "",
+    "text": "可没想到，她竟然就是这样……"
+   },
+   {
+    "character": "永远",
+    "text": "「所以，那个……」"
+   },
+   {
+    "character": "",
+    "text": "永远把脸埋在我胸口，吞吞吐吐"
+   },
+   {
+    "character": "",
+    "text": "她想说什么，我明白"
+   },
+   {
+    "character": "",
+    "text": "刹那是因为永远精神上受到打击而诞生的另一个人格"
+   },
+   {
+    "character": "",
+    "text": "只在那一年、在永远的心安定下来之前"
+   },
+   {
+    "character": "",
+    "text": "被允许使用这具身体"
+   },
+   {
+    "character": "",
+    "text": "说起来，那不过是虚假的感情"
+   },
+   {
+    "character": "",
+    "text": "永远健康地活着"
+   },
+   {
+    "character": "",
+    "text": "就意味着再也见不到刹那"
+   },
+   {
+    "character": "",
+    "text": "（也许她）"
+   },
+   {
+    "character": "",
+    "text": "（刹那她……从一开始就全都知道）"
+   },
+   {
+    "character": "",
+    "text": "所以她才不愿意拍照吧"
+   },
+   {
+    "character": "",
+    "text": "为了让「刹那」这个存在不留在世上"
+   },
+   {
+    "character": "",
+    "text": "为了回到永远时，不成为枷锁"
+   },
+   {
+    "character": "永远",
+    "text": "「……樱井先生？」"
+   },
+   {
+    "character": "",
+    "text": "察觉到她一脸不安地看着我，我猛地回过神"
+   },
+   {
+    "character": "",
+    "text": "「啊……抱歉」"
+   },
+   {
+    "character": "",
+    "text": "永远轻轻吸了口气，又开了口"
+   },
+   {
+    "character": "永远",
+    "text": "「我一个人待着的时候，有时会不安得不知怎么办才好」"
+   },
+   {
+    "character": "永远",
+    "text": "「可是，和樱井先生在一起，心就会静下来」"
+   },
+   {
+    "character": "永远",
+    "text": "「……非常安心」"
+   },
+   {
+    "character": "永远",
+    "text": "「只要樱井先生在身边」"
+   },
+   {
+    "character": "永远",
+    "text": "「我就觉得自己能找想做的事」"
+   },
+   {
+    "character": "永远",
+    "text": "「所以……不……不是那样……」"
+   },
+   {
+    "character": "永远",
+    "text": "「我对樱井先生……」"
+   },
+   {
+    "character": "",
+    "text": "「等等」"
+   },
+   {
+    "character": "",
+    "text": "自己无意识地打断了永远的话，连我自己都吃了一惊"
+   },
+   {
+    "character": "",
+    "text": "「你觉得和我在一起会安心」"
+   },
+   {
+    "character": "",
+    "text": "「也许……是因为那个……」"
+   },
+   {
+    "character": "",
+    "text": "作为刹那和我度过的日子"
+   },
+   {
+    "character": "",
+    "text": "还留在记忆深处，不是吗？"
+   },
+   {
+    "character": "永远",
+    "text": "「我也是有分寸的……」"
+   },
+   {
+    "character": "永远",
+    "text": "「我没那么傻」"
+   },
+   {
+    "character": "永远",
+    "text": "「这点事我自己也明白」"
+   },
+   {
+    "character": "",
+    "text": "永远直直地望着我"
+   },
+   {
+    "character": "",
+    "text": "那双眼睛微微晃动"
+   },
+   {
+    "character": "永远",
+    "text": "「我会来到这座城市，不是偶然」"
+   },
+   {
+    "character": "永远",
+    "text": "「是刹那小姐想见你的那份心情」"
+   },
+   {
+    "character": "永远",
+    "text": "「让我们相遇的，我是这么想的」"
+   },
+   {
+    "character": "永远",
+    "text": "「我……」"
+   },
+   {
+    "character": "永远",
+    "text": "「我觉得相遇的方式因人而异」"
+   },
+   {
+    "character": "永远",
+    "text": "「比如同校，比如在酒会上认识」"
+   },
+   {
+    "character": "永远",
+    "text": "「契机也是一样吧？」"
+   },
+   {
+    "character": "永远",
+    "text": "「比如偶然独处时，察觉到了对方的温柔」"
+   },
+   {
+    "character": "永远",
+    "text": "「比如不安的时候被扶了一把……」"
+   },
+   {
+    "character": "永远",
+    "text": "「我和樱井先生的相遇」"
+   },
+   {
+    "character": "永远",
+    "text": "「我喜欢上你的契机」"
+   },
+   {
+    "character": "永远",
+    "text": "「是因为有刹那小姐，这是那么不该的事吗？」"
+   },
+   {
+    "character": "",
+    "text": "「……」"
+   },
+   {
+    "character": "永远",
+    "text": "「……我全都明白」"
+   },
+   {
+    "character": "永远",
+    "text": "「明白之后，我还是选择现在站在这里」"
+   },
+   {
+    "character": "永远",
+    "text": "「那不是刹那小姐，也不是别人」"
+   },
+   {
+    "character": "永远",
+    "text": "「是我自己凭自己的意志决定的」"
+   },
+   {
+    "character": "永远",
+    "text": "「所以……我……」"
+   },
+   {
+    "character": "永远",
+    "text": "「我喜欢你」"
+   },
+   {
+    "character": "永远",
+    "text": "「请和我交往」"
+   },
+   {
+    "character": "",
+    "text": "她抓着我衣服的手更用力了"
+   },
+   {
+    "character": "",
+    "text": "大概是因为紧张，那纤细的身体微微发抖"
+   },
+   {
+    "character": "",
+    "text": "我——"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_daki.png",
+  "dialogues": [],
+  "choices": [
+   {
+    "text": "抱住永远",
+    "top": 150,
+    "nextScene": 1
+   },
+   {
+    "text": "不抱住永远",
+    "top": 220,
+    "nextScene": 3
+   }
+  ]
+ },
+ {
+  "background": "n_kuro.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "我把颤抖的她"
+   },
+   {
+    "character": "",
+    "text": "用尽全力抱了回去"
+   },
+   {
+    "character": "",
+    "text": "自己都被这冲动的举动吓了一跳"
+   },
+   {
+    "character": "",
+    "text": "脑子里反复自问自答"
+   },
+   {
+    "character": "",
+    "text": "我为什么，刚才抱住了她？"
+   },
+   {
+    "character": "",
+    "text": "那是——"
+   }
+  ]
+ },
+ {
+  "background": "n_kuro.png",
+  "dialogues": [],
+  "choices": [
+   {
+    "text": "因为我喜欢永远",
+    "top": 150,
+    "endChapter": "b011"
+   },
+   {
+    "text": "因为我喜欢刹那",
+    "top": 220,
+    "endChapter": "end1"
+   }
+  ]
+ },
+ {
+  "background": "n_kuro.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "我好不容易压下想抱住她的冲动，开了口"
+   },
+   {
+    "character": "",
+    "text": "「谢谢你全都告诉我」"
+   },
+   {
+    "character": "",
+    "text": "「……抱歉」"
+   },
+   {
+    "character": "永远",
+    "text": "「……」"
+   },
+   {
+    "character": "",
+    "text": "永远低着头，等着我接下来的话"
+   },
+   {
+    "character": "",
+    "text": "「我喜欢的，是刹那」"
+   },
+   {
+    "character": "永远",
+    "text": "「……有那么」"
+   },
+   {
+    "character": "永远",
+    "text": "「我和刹那小姐，有那么不同吗？」"
+   },
+   {
+    "character": "",
+    "text": "「……嗯」"
+   },
+   {
+    "character": "",
+    "text": "「在和你想处的过程中」"
+   },
+   {
+    "character": "",
+    "text": "「记忆里的她」"
+   },
+   {
+    "character": "",
+    "text": "「那些和刹那的回忆，好像就要变成过去了」"
+   },
+   {
+    "character": "",
+    "text": "「我一开始，非常害怕这件事」"
+   },
+   {
+    "character": "",
+    "text": "「可是……」"
+   },
+   {
+    "character": "",
+    "text": "「其实完全不是那样」"
+   },
+   {
+    "character": "",
+    "text": "「你很珍惜家人」"
+   },
+   {
+    "character": "",
+    "text": "「连对像跟踪狂的我都很温柔」"
+   },
+   {
+    "character": "",
+    "text": "「寻找自己想成为的样子时那么拼命」"
+   },
+   {
+    "character": "",
+    "text": "「虽然认识不久，但我看得出来」"
+   },
+   {
+    "character": "",
+    "text": "「永远小姐就是这样的人」"
+   },
+   {
+    "character": "",
+    "text": "「……你的身体，毫无疑问是你自己的……所以……」"
+   },
+   {
+    "character": "",
+    "text": "「我觉得，你才是真实的」"
+   },
+   {
+    "character": "",
+    "text": "「我原来是喜欢上了你的「虚假」啊」"
+   },
+   {
+    "character": "",
+    "text": "小时候明明喜欢雪"
+   },
+   {
+    "character": "",
+    "text": "不知何时起，冬天到来变成了麻烦事"
+   },
+   {
+    "character": "",
+    "text": "出版的工作曾是憧憬，是自己想做的事"
+   },
+   {
+    "character": "",
+    "text": "看见讨厌的部分之后，工作就只是工作了"
+   },
+   {
+    "character": "",
+    "text": "我一直以为没有什么是不会变的"
+   },
+   {
+    "character": "",
+    "text": "可是，只有对刹那的感情没有变"
+   },
+   {
+    "character": "",
+    "text": "我大概，从今往后也一直"
+   },
+   {
+    "character": "",
+    "text": "会喜欢着她吧"
+   },
+   {
+    "character": "永远",
+    "text": "「什么啊……那是……」"
+   },
+   {
+    "character": "",
+    "text": "永远把脸埋在我胸口，轻轻笑了"
+   },
+   {
+    "character": "永远",
+    "text": "「居然说自己的女朋友是假的」"
+   },
+   {
+    "character": "永远",
+    "text": "「明明是你自己来搭讪我，却又甩了我」"
+   },
+   {
+    "character": "永远",
+    "text": "「真是差劲」"
+   },
+   {
+    "character": "永远",
+    "text": "「真的……太差劲了」"
+   },
+   {
+    "character": "",
+    "text": "「……」"
+   },
+   {
+    "character": "永远",
+    "text": "「我……开始讨厌你了」"
+   },
+   {
+    "character": "永远",
+    "text": "「所以……」"
+   },
+   {
+    "character": "永远",
+    "text": "「我再也不会见你了」"
+   },
+   {
+    "character": "永远",
+    "text": "「再见」"
+   }
+  ]
+ },
+ {
+  "background": "n_daki.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "她离开我身边，转身走了起来"
+   },
+   {
+    "character": "",
+    "text": "我就那样呆立在原地，直到看不见她的身影"
+   },
+   {
+    "character": "",
+    "text": "（再在一起下去，对我们彼此都不好）"
+   },
+   {
+    "character": "",
+    "text": "（所以她才主动提出了分手啊）"
+   },
+   {
+    "character": "",
+    "text": "那种笨拙的温柔很像她"
+   },
+   {
+    "character": "",
+    "text": "她果然就是永远这一个女孩"
+   },
+   {
+    "character": "",
+    "text": "这么理所当然的事，我又一次意识到了",
+    "endChapter": "end2"
+   }
+  ]
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "background": "n_black.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "此章节在本移植版本中没有对应内容。"
+   },
+   {
+    "character": "",
+    "text": "感谢游玩。",
+    "endChapter": "b001"
+   }
+  ]
+ }
+]

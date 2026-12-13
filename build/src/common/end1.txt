@@ -1,0 +1,439 @@
+[
+ {
+  "background": "n_kuro.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "「……对对，然后呢……」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_tere.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「之前我和秋君两个人去过的那家咖啡店，我想一个人去看看」"
+   },
+   {
+    "character": "永远",
+    "text": "「那天运气不好，下了大雪」"
+   },
+   {
+    "character": "永远",
+    "text": "「雪积到我的腰那儿，去咖啡店的路全堵住了」"
+   },
+   {
+    "character": "永远",
+    "text": "「这一带经常这样吗？」"
+   },
+   {
+    "character": "",
+    "text": "永远告白之后，过了几个月的某一天"
+   },
+   {
+    "character": "",
+    "text": "我把她请到了自己家里"
+   },
+   {
+    "character": "",
+    "text": "我们开始交往之后"
+   },
+   {
+    "character": "",
+    "text": "她进我房间，这是第一次"
+   },
+   {
+    "character": "永远",
+    "text": "「我想着算了回去吧，结果呢？」"
+   },
+   {
+    "character": "永远",
+    "text": "「一只像熊一样的大叔从后面冒了出来」"
+   },
+   {
+    "character": "永远",
+    "text": "「根本不管雪，咚咚地往前走」"
+   },
+   {
+    "character": "永远",
+    "text": "「我想这是机会——」"
+   },
+   {
+    "character": "永远",
+    "text": "「就黏在熊先生后面，结果顺利进店了哦——」"
+   },
+   {
+    "character": "永远",
+    "text": "「很奇怪吧——啊哈哈」"
+   },
+   {
+    "character": "",
+    "text": "永远大概是紧张，语速稍微有点快"
+   },
+   {
+    "character": "",
+    "text": "不时还会偷偷瞄一眼我的脸色"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_huan.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「……秋君？」"
+   },
+   {
+    "character": "永远",
+    "text": "「我的话，不好笑吗？」"
+   },
+   {
+    "character": "",
+    "text": "「不……没有那种事」"
+   },
+   {
+    "character": "",
+    "text": "我打算把这几月一直在想的事"
+   },
+   {
+    "character": "",
+    "text": "告诉永远"
+   },
+   {
+    "character": "",
+    "text": "大概是因为这个，我有点心不在焉了"
+   },
+   {
+    "character": "",
+    "text": "看了眼手机确认时间"
+   },
+   {
+    "character": "",
+    "text": "已经快21点了"
+   },
+   {
+    "character": "",
+    "text": "「……那个」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_tere.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「是、是！」"
+   },
+   {
+    "character": "",
+    "text": "永远用紧张的声音应答"
+   },
+   {
+    "character": "",
+    "text": "那双眼睛像在期待什么一样，微微晃动着"
+   },
+   {
+    "character": "",
+    "text": "「差不多该回去了吧？」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_hutuu.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「……诶？」"
+   },
+   {
+    "character": "永远",
+    "text": "「……」"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_house_tere.png",
+  "dialogues": [
+   {
+    "character": "永远",
+    "text": "「啊，抱歉，也是啊」"
+   },
+   {
+    "character": "永远",
+    "text": "「……得回去了呢」"
+   },
+   {
+    "character": "",
+    "text": "「我送你」"
+   },
+   {
+    "character": "永远",
+    "text": "「……嗯，谢谢」"
+   }
+  ]
+ },
+ {
+  "background": "n_kuro.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "永远有些失落，站了起来"
+   },
+   {
+    "character": "",
+    "text": "就那样背对我"
+   },
+   {
+    "character": "",
+    "text": "一边穿上大衣一边开口"
+   },
+   {
+    "character": "永远",
+    "text": "「秋君啊……」"
+   },
+   {
+    "character": "永远",
+    "text": "「现在也还是那个……」"
+   },
+   {
+    "character": "",
+    "text": "我悄悄走近她身后"
+   },
+   {
+    "character": "",
+    "text": "然后……"
+   },
+   {
+    "character": "",
+    "text": "用钝器狠狠砸向了她的后脑"
+   },
+   {
+    "character": "永远",
+    "text": "「唔！？」"
+   },
+   {
+    "character": "",
+    "text": "沉闷的呻吟和人倒下的声音在耳边回响"
+   },
+   {
+    "character": "永远",
+    "text": "「呜呜……」"
+   },
+   {
+    "character": "",
+    "text": "永远趴在地上，发出痛苦的声音"
+   },
+   {
+    "character": "",
+    "text": "「永远……永远……？」"
+   },
+   {
+    "character": "",
+    "text": "我唤着永远的名字"
+   },
+   {
+    "character": "永远",
+    "text": "「好疼……为、为什么……？」"
+   },
+   {
+    "character": "",
+    "text": "她捂着头，发出细弱的声音"
+   },
+   {
+    "character": "",
+    "text": "我拽着她的手臂让她站起来"
+   },
+   {
+    "character": "",
+    "text": "就那样把她的身体按在墙上"
+   }
+  ]
+ },
+ {
+  "background": "n_towa_bad.png",
+  "dialogues": [
+   {
+    "character": "",
+    "text": "「咦——？好奇怪啊」"
+   },
+   {
+    "character": "",
+    "text": "据永远说的"
+   },
+   {
+    "character": "",
+    "text": "失去母亲……也就是因为强烈的打击"
+   },
+   {
+    "character": "",
+    "text": "才诞生了「刹那」这个人格"
+   },
+   {
+    "character": "",
+    "text": "「我是不是力度算错了？」"
+   },
+   {
+    "character": "",
+    "text": "永远一脸恐惧地看着我"
+   },
+   {
+    "character": "",
+    "text": "身体抖得厉害，完全不是对待恋人该有的态度"
+   },
+   {
+    "character": "永远",
+    "text": "「为什么……？」"
+   },
+   {
+    "character": "永远",
+    "text": "「你不是说……喜欢我吗……」"
+   },
+   {
+    "character": "",
+    "text": "「为什么啊」"
+   },
+   {
+    "character": "",
+    "text": "「啊哈哈」"
+   },
+   {
+    "character": "",
+    "text": "「讨厌啦，你以为我真的喜欢上你了？」"
+   },
+   {
+    "character": "永远",
+    "text": "「……诶？」"
+   },
+   {
+    "character": "",
+    "text": "和永远交往之后，我们去了各种地方玩"
+   },
+   {
+    "character": "",
+    "text": "那些全都是……"
+   },
+   {
+    "character": "",
+    "text": "我和刹那充满回忆的地方"
+   },
+   {
+    "character": "",
+    "text": "「我啊，这也算忍了很久了」"
+   },
+   {
+    "character": "",
+    "text": "「可是不管去哪，记忆都一点不回来」"
+   },
+   {
+    "character": "",
+    "text": "「那就只能这么做了吧？」"
+   },
+   {
+    "character": "",
+    "text": "「说实话我也不想啊？」"
+   },
+   {
+    "character": "",
+    "text": "「因为我不想伤到刹那，她的身体啊」"
+   },
+   {
+    "character": "永远",
+    "text": "「……你和我交往……是为了这个……？」"
+   },
+   {
+    "character": "",
+    "text": "永远眼里含着泪喊了出来"
+   },
+   {
+    "character": "永远",
+    "text": "「你根本就不喜欢我，是这个意思？」"
+   },
+   {
+    "character": "",
+    "text": "「……吵死了」"
+   },
+   {
+    "character": "",
+    "text": "「那不是理所当然的吗」"
+   },
+   {
+    "character": "",
+    "text": "「因为……」"
+   },
+   {
+    "character": "",
+    "text": "「你是「刹那的冒牌货」啊」"
+   },
+   {
+    "character": "",
+    "text": "「我怎么可能喜欢上冒牌的那一方？」"
+   },
+   {
+    "character": "永远",
+    "text": "「……不对……我才是真的……」"
+   },
+   {
+    "character": "",
+    "text": "「啊啊，够了」"
+   },
+   {
+    "character": "",
+    "text": "「这次我会用更大点力气的」"
+   },
+   {
+    "character": "",
+    "text": "「拜托你了哦？」"
+   },
+   {
+    "character": "",
+    "text": "「这次一定要，「变回去」啊」"
+   },
+   {
+    "character": "",
+    "text": "我再次朝她举起钝器"
+   },
+   {
+    "character": "永远",
+    "text": "「咿……」"
+   },
+   {
+    "character": "永远",
+    "text": "「住手……救救我……！」"
+   },
+   {
+    "character": "",
+    "text": "她恐惧得脸都扭曲了"
+   },
+   {
+    "character": "",
+    "text": "用尽全力朝我喊叫"
+   },
+   {
+    "character": "",
+    "text": "「住手吧……」"
+   },
+   {
+    "character": "",
+    "text": "「刹那不会露出这种表情」"
+   },
+   {
+    "character": "",
+    "text": "「冒牌货就赶紧消失吧」"
+   },
+   {
+    "character": "",
+    "text": "我挥下了手臂"
+   },
+   {
+    "character": "",
+    "text": "「刹那……」"
+   },
+   {
+    "character": "",
+    "text": "「这样，终于……」",
+    "END": "BAD END3 「想见你」"
+   }
+  ]
+ }
+]
