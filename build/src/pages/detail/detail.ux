@@ -27,7 +27,15 @@
   ============================================================
 -->
 <template>
-  <div class="page" @swipe="onSwipe">
+  <!--
+    根容器手势：
+    - @swipe：全局滑动（右滑逐级返回 / 左滑开侧菜单）；
+    - @longpress：实验室开启「长按隐藏界面」时，按住隐藏对话框与文字，
+      松手恢复（模板里各层用 hideUI 控制显隐）；
+    - @touchstart / @touchend 兜底：部分机型 longpress 只触发一次，
+      用触摸开始/结束保证「按住即隐藏、松手即恢复」。
+  -->
+  <div class="page" @swipe="onSwipe" @longpress="onLongPress" @touchstart="onPressStart" @touchend="onPressEnd" @touchcancel="onPressEnd">
     <!--
       图片层：全屏 336x480
       - 第一张 image 是场景背景（background 字段）；
@@ -46,14 +54,14 @@
     -->
     <!-- 沉浸式阅读：纯黑底 -->
     <div class="immerse-bg" if="{{immerse}}"></div>
-    <div class="text-panel-bg" if="{{!inChoice}}" @click="nextDialogue"></div>
+    <div class="text-panel-bg" if="{{!inChoice && !hideUI}}" @click="nextDialogue"></div>
 
     <!--
       旋转文字层：宽 480 高 160 的横条，绕左上角 (0,0) 旋转 90 度，
       配合 left:160px 恰好覆盖左侧文字面板。
       内部三件套：角色名胶囊 / 对话滚动区 / 退出按钮。
     -->
-    <div class="text-rotated" if="{{!inChoice}}">
+    <div class="text-rotated" if="{{!inChoice && !hideUI}}">
       <!-- 角色名胶囊：left:8 位于容器左端（竖屏顶部、横屏视角左端） -->
       <text class="char-name-h">{{character}}</text>
       <!--
@@ -130,10 +138,10 @@
           <text class="menu-btn-sm" @click="nextPage()">下一页</text>
         </div>
 
-        <!-- 底部：恢复游戏 / 返回菜单 -->
+        <!-- 底部：恢复游戏 / 返回主页 -->
         <div class="menu-row">
           <text class="menu-btn-sm" @click="resumeGame()">恢复游戏</text>
-          <text class="menu-btn-sm" @click="backToTitle()">返回菜单</text>
+          <text class="menu-btn-sm" @click="backToTitle()">返回主页</text>
         </div>
       </div>
     </div>
@@ -305,6 +313,8 @@ export default {
       autoWait   : 是否正在等待自动推进（防止重复排队）。
     */
     labAuto: false,
+    labHide: false,        // 实验室「长按隐藏界面」开关（v1.1.2）
+    hideUI: false,         // 当前是否处于长按隐藏状态（对话框+文字+按钮全隐藏）
     autoPlay: false,
     autoTimer: 0,
     autoWait: false,
@@ -351,6 +361,7 @@ export default {
           var lab = JSON.parse(data);
           this.immerse = !!lab.immerse;
           this.labAuto = !!lab.auto;
+          this.labHide = !!lab.hide;
         }
       },
       fail:()=>{},
@@ -378,9 +389,52 @@ export default {
     }
   },
 
-  // onHide：熄屏时仅置标志位，让排队的定时器回调自然终止
+  /*
+    onHide：页面不可见（熄屏 / 切走 / 退出应用）时调用。
+    - 置 animating=false，让排队的定时器自然终止；
+    - 自动存档（v1.1.2）：直接退出游戏时自动存到第 1 槽，之后一直覆盖第 1 槽。
+  */
   onHide(){
     this.animating = false;
+    this.autoSave();
+  },
+
+  // onDestroy：页面销毁（退出快应用的另一条路径）也补一次，保险
+  onDestroy(){
+    this.autoSave();
+  },
+
+  /*
+    ===== 自动存档（v1.1.2）=====
+    规则：把当前进度写到第 1 个槽位（下标 0），每次都覆盖，
+    不影响玩家自己存到第 2 槽之后的存档。
+
+    不覆盖的情形：
+      - 还没真正开始剧情（gameData.scenes 为空）
+      - 已经达成结局 / 兜底结束
+      - 菜单、存档页打开中（此时状态属于遮盖层，不适合记进度）
+    写入的存档带 auto:true 标记，存档列表里显示「自动」，
+    返回主页后的「继续」可直接读取。
+  */
+  autoSave(){
+    if (!this.gameData || !this.gameData.scenes || !this.gameData.scenes.length) return;
+    if (this.END !== '' || this.gameOver) return;   // 结局/兜底页不存
+    if (this.leaving) return;                        // 章节跳转过渡中不存
+    var data = {
+      chapter: this.chapter,
+      chapterName: this.chapterList[this.chapter] || '',
+      currentScene: this.currentScene,
+      currentDialogue: this.currentDialogue,
+      choice: this.choice,
+      bg: this.Img,
+      text: this.currentText || this.showText || '',
+      time: Date.now(),
+      auto: true
+    };
+    var list = this.recoveryData.slice();
+    list[0] = data;
+    this.recoveryData = list;
+    this.saveData();
   },
 
   /*
@@ -706,6 +760,32 @@ export default {
     - 右滑：结局页/兜底页→回主页；存档页→关存档；菜单→关菜单（逐级退出）；
     - 左滑：正常游玩状态下打开快捷菜单。
   */
+  /*
+    ===== 长按隐藏界面（v1.1.2，实验室开关）=====
+    按住屏幕：对话框面板、文字、按钮全部隐藏，只留背景图看清画面；
+    松手恢复。仅在实验室开启 labHide 时生效，且不影响选项/菜单等状态。
+  */
+  canHideUI(){
+    if (!this.labHide) return false;
+    if (this.menu || this.recovery !== 0) return false;   // 菜单/存档页打开中
+    if (this.END !== '' || this.gameOver) return false;    // 结局/兜底页
+    if (this.tutorial || this.logPage || this.sideMenu) return false;
+    return true;
+  },
+  onLongPress(){
+    if (!this.canHideUI()) return;
+    this.hideUI = true;
+  },
+  onPressStart(){
+    // 长按前置：只标记按下，真正隐藏交给 longpress；
+    // 这里不设 hideUI，避免普通点击也隐藏文字
+    this._pressed = true;
+  },
+  onPressEnd(){
+    this._pressed = false;
+    if (this.hideUI) this.hideUI = false;
+  },
+
   onSwipe(e) {
     // 先处理覆盖层的关闭（任意方向都能关）
     if (this.logPage) { this.logPage = false; return; }
@@ -827,7 +907,8 @@ export default {
         var t = d.text || '';
         if (t.length > 10) t = t.substring(0, 10) + '...';
         list.push({
-          label: '存档 ' + (i + 1),
+          // 第 1 槽且是自动存的，标成「自动存档」，让玩家知道会被覆盖
+          label: (i === 0 && d.auto) ? '自动存档' : ('存档 ' + (i + 1)),
           sub: t || (d.chapterName || ('第' + (d.chapter + 1) + '章')),
           bg: '',
           hasBg: false,
@@ -912,7 +993,8 @@ export default {
       choice: this.choice,
       bg: this.Img,
       text: this.currentText || this.showText || '',
-      time: Date.now()
+      time: Date.now(),
+      auto: false           // 玩家手动存档：清掉自动档标记
     };
     var list = this.recoveryData.slice();
     list[idx] = data;
@@ -1251,33 +1333,37 @@ export default {
   overflow: hidden;
 }
 /*
-  角色名胶囊：left:8 在容器最左端 → 旋转后位于面板顶部
-  （横屏视角的最左端）。圆角 17 = 高度一半，形成胶囊形。
+  角色名：从「面板左侧竖条」改为「面板顶部横条」（本次修改）。
+  换算：横屏 y = 160 - inner_top - height。
+  要贴在面板顶部 y=0..26 → inner_top = 160-26 = 134。
+  这样它从对话区里让出去，名字不再挤占文本宽度。
 */
 .char-name-h {
   position: absolute;
-  left: 8px;
-  top: 63px;
-  width: 100px;
-  height: 34px;
-  background-color: #5A6470;
-  border-radius: 17px;
-  color: #FFFFFF;
-  font-size: 18px;
+  left: 0px;
+  top: 134px;
+  width: 480px;
+  height: 26px;
+  color: #9FB6C8;
+  font-size: 17px;
   font-weight: bold;
-  text-align: center;
+  text-align: left;
+  padding-left: 12px;
 }
 /*
-  对话滚动区：left:120（角色名之后）宽 260 高 144。
-  144px ≈ 22px 字号显示 5~6 行；超出部分由 scroll 组件裁切，
-  用户可上下滑动查看，点击则推进对话。
+  对话滚动区（本次扩展）：
+  - 名字移到顶部后，这里吃满整宽 left:0 width:480，不再被名字挤到 left:120；
+  - top:8 height:122：横屏 y = 160-8-122 = 30..152，
+    从名字条（0~26）下方 4px 开始，到面板底部；
+  - 宽度 364（右侧 376 起留给「自动」「菜单」按钮列），比原来 260 宽了 104px；
+  - 22px 字号约 5~6 行，超出部分可上下滑动查看。
 */
 .dialogue-scroll-h {
   position: absolute;
-  left: 120px;
+  left: 12px;
   top: 8px;
-  width: 260px;
-  height: 144px;
+  width: 364px;
+  height: 122px;
 }
 /* 对话文字本体：字号由设置动态绑定（内联 style） */
 .dialogue-text-h {
@@ -1292,7 +1378,7 @@ export default {
 .exit-btn-h {
   position: absolute;
   left: 392px;
-  top: 63px;
+  top: 56px;
   width: 80px;
   height: 34px;
   background-color: #5A6470;
@@ -1313,7 +1399,7 @@ export default {
 .auto-btn-h {
   position: absolute;
   left: 392px;
-  top: 105px;
+  top: 94px;
   width: 80px;
   height: 34px;
   background-color: #464E58;

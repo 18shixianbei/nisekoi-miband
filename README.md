@@ -9,7 +9,7 @@
 dist/com.18sxb.nisekoi.debug.1.1.1.rpk
 ```
 
-包名 `com.18sxb.nisekoi`，桌面名「爱上了你的冒牌货」，版本 1.1.1。
+包名 `com.18sxb.nisekoi`，桌面名「爱上了你的冒牌货」，版本 1.1.2。
 
 > 各版本改动见 [CHANGELOG.md](CHANGELOG.md)。
 

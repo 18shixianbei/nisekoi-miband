@@ -160,6 +160,11 @@
             <text class="lab-desc">开启后游玩界面出现「自动」按钮，对话播完自动继续</text>
           </div>
 
+          <div class="lab-item" @click="toggleHideUI()">
+            <text class="lab-name">长按隐藏界面  {{labHide ? '已开启' : '已关闭'}}</text>
+            <text class="lab-desc">游玩时按住屏幕隐藏对话框与文字，松手恢复</text>
+          </div>
+
           <div class="lab-item" @click="resetTutorial()">
             <text class="lab-name">重置新手教程</text>
             <text class="lab-desc">下次进入游玩界面重新显示操作说明</text>
@@ -262,9 +267,10 @@ export default {
     labImmerse: false,     // 沉浸式阅读
     labKeepAwake: false,   // 保持常亮
     labAuto: false,        // 自动播放（v1.1.1）
+    labHide: false,        // 长按隐藏界面（v1.1.2）
     devPage: false,        // 开发者选项（章节跳转）
     chapters: [],          // 章节列表 b001..b040
-    versionName: '1.1.1',   // 与 manifest.versionName 保持一致
+    versionName: '1.1.2',   // 与 manifest.versionName 保持一致
     tips: false,           // 是否显示"关于/提示页"
     trueEnd: false,        // HE+BE 双通关标记（决定是否显示 TRUE END 按钮）
     animating: false,      // 逐字动画是否进行中（熄屏恢复用标志位）
@@ -354,6 +360,7 @@ export default {
           self.labImmerse = !!lab.immerse;
           self.labKeepAwake = !!lab.keepAwake;
           self.labAuto = !!lab.auto;
+          self.labHide = !!lab.hide;
           if(self.labKeepAwake){
             brightness.setKeepScreenOn({ keepScreenOn: true, fail: function(){} });
           }
@@ -403,7 +410,7 @@ export default {
       var t=d.text||'';
       if(t.length>10) t=t.substring(0,10)+'...';
       list.push({
-        label:'存档 '+(i+1),
+        label:(i===0 && d.auto)?'自动存档':('存档 '+(i+1)),
         sub:t||(d.chapterName||''),
         index:i
       });
@@ -455,11 +462,19 @@ export default {
       value: JSON.stringify({
         immerse: this.labImmerse,
         keepAwake: this.labKeepAwake,
-        auto: this.labAuto
+        auto: this.labAuto,
+        hide: this.labHide
       })
     });
   },
   // 自动播放开关（v1.1.1）：开启后游玩界面才显示「自动」按钮
+  // 长按隐藏界面开关（v1.1.2）：开启后游玩界面长按可隐藏对话框与文字
+  toggleHideUI(){
+    this.labHide = !this.labHide;
+    this.writeLab();
+    prompt.showToast({message: this.labHide ? '长按隐藏界面已开启' : '长按隐藏界面已关闭'});
+  },
+
   toggleAutoPlay(){
     this.labAuto = !this.labAuto;
     this.writeLab();

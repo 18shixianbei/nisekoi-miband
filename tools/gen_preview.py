@@ -55,24 +55,23 @@ def page_game():
     TOP = SH - 160   # 176
     # 底部面板
     d.rectangle([0, TOP, SW, SH], fill=(90, 100, 112, 168))
-    d.rectangle([0, TOP, SW, TOP + 3], fill=(40, 46, 54, 160))
-    # 角色名胶囊（横屏左端）
-    d.rounded_rectangle([20, TOP + 66, 120, TOP + 100], 17, fill=P)
-    ctext(d, (20, TOP + 66, 120, TOP + 100), '永远', 18)
-    # 对话文字（横屏中部）
+    # 名字条：贴面板顶部（y 0~26），满宽
+    d.text((12, TOP + 5), '永远', font=font(17), fill=(159, 182, 200))
+    # 分隔线（名字条下沿）
+    d.rectangle([0, TOP + 28, SW, TOP + 29], fill=(70, 78, 88, 140))
+    # 对话文字：从 y30 起，右边界让给按钮列（x 12~376）
     lines = ['「你看！樱花好漂亮啊」', '「啊，好像还有小摊呢」',
              '「秋君，有什么想吃的吗？」', '身旁传来她雀跃般的声音']
-    y = TOP + 22
+    y = TOP + 34
     for ln in lines:
-        # anchor='lm'：以左侧中线为基准，正好落在行高中心，不会顶出面板
-        d.text((134, y), ln, font=font(19), fill=(255, 255, 255), anchor='lm')
-        y += 32
-    # 自动播放按钮（菜单上方）
-    d.rounded_rectangle([400, TOP - 76, 464, TOP - 46], 15, fill=(63, 143, 107))
-    ctext(d, (400, TOP - 76, 464, TOP - 46), '自动·开', 13)
-    # 菜单按钮
-    d.rounded_rectangle([400, TOP - 34, 464, TOP - 4], 15, fill=P)
-    ctext(d, (400, TOP - 34, 464, TOP - 4), '菜单', 16)
+        d.text((12, y), ln, font=font(19), fill=(255, 255, 255), anchor='lm')
+        y += 30
+    # 自动按钮（按钮列上）
+    d.rounded_rectangle([392, TOP + 32, 472, TOP + 66], 17, fill=(63, 143, 107))
+    ctext(d, (392, TOP + 32, 472, TOP + 66), '自动·开', 13)
+    # 菜单按钮（按钮列下）
+    d.rounded_rectangle([392, TOP + 70, 472, TOP + 104], 17, fill=P)
+    ctext(d, (392, TOP + 70, 472, TOP + 104), '菜单', 16)
     im = im.convert('RGBA')
     im.alpha_composite(ov)
     return im.convert('RGB')
